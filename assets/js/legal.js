@@ -1,13 +1,12 @@
 /* ==========================================================================
-   Blackout Legal Docs — Script de Melhoria Progressiva
+   Blackout Legal Docs — Script de Navegação e Localização
    Zero cookies, zero rastreamento e zero chamadas de rede.
    Toda a navegação, conteúdo e leitura funcionam sem JavaScript.
    ========================================================================== */
 (function () {
   "use strict";
 
-  var THEME_KEY = "blackout_docs_theme";
-  var SUPPORTED_LANGS = ["pt-br", "pt-pt", "en", "es", "fr", "de", "it", "ko", "ja"];
+  var SUPPORTED_LANGS = ["de", "en", "es", "fr", "it", "pt-br", "pt-pt", "ja", "ko"];
 
   /**
    * Mapeia o código de idioma do navegador para um dos 9 códigos suportados.
@@ -33,49 +32,6 @@
       }
     }
     return "en";
-  }
-
-  /**
-   * Gerencia a alternância entre tema escuro (padrão) e tema claro via sessionStorage.
-   */
-  function initThemeToggle() {
-    var root = document.documentElement;
-    var btn = document.getElementById("theme-toggle");
-    var metaTheme = document.querySelector('meta[name="theme-color"]');
-
-    function applyTheme(theme) {
-      var isLight = theme === "light";
-      if (isLight) {
-        root.setAttribute("data-theme", "light");
-      } else {
-        root.removeAttribute("data-theme");
-      }
-      if (metaTheme) {
-        metaTheme.setAttribute("content", isLight ? "#F8F7F4" : "#0B0B0D");
-      }
-      if (btn) {
-        btn.setAttribute("aria-pressed", isLight ? "true" : "false");
-      }
-    }
-
-    var saved = null;
-    try {
-      saved = window.sessionStorage.getItem(THEME_KEY);
-    } catch (_e) {
-      saved = null;
-    }
-    applyTheme(saved === "light" ? "light" : "dark");
-
-    if (!btn) return;
-    btn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      applyTheme(next);
-      try {
-        window.sessionStorage.setItem(THEME_KEY, next);
-      } catch (_e) {
-        // Ignora erro caso armazenamento de sessão esteja bloqueado no navegador
-      }
-    });
   }
 
   /**
@@ -158,35 +114,7 @@
   }
 
   /**
-   * Exibe o botão "Voltar ao topo" após rolagem e executa retorno suave ou instantâneo.
-   */
-  function initBackToTop() {
-    var btn = document.getElementById("back-to-top");
-    if (!btn) return;
-
-    function toggleVisibility() {
-      if (window.scrollY > 420) {
-        btn.classList.add("is-visible");
-      } else {
-        btn.classList.remove("is-visible");
-      }
-    }
-
-    window.addEventListener("scroll", toggleVisibility, { passive: true });
-    toggleVisibility();
-
-    btn.addEventListener("click", function () {
-      var reduceMotion =
-        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({
-        top: 0,
-        behavior: reduceMotion ? "auto" : "smooth"
-      });
-    });
-  }
-
-  /**
-   * Personaliza os dois cartões principais da Central Legal (index.html) para o idioma detectado ou escolhido.
+   * Personaliza os links principais da Central Legal (index.html) para o idioma detectado ou escolhido.
    */
   function initHubPage() {
     if (document.body.getAttribute("data-page") !== "hub") return;
@@ -204,12 +132,10 @@
     var subtitleEl = document.getElementById("hub-subtitle");
     var leadEl = document.getElementById("hub-lead");
     var privacyCard = document.getElementById("hub-card-privacy");
-    var privacyBadge = document.getElementById("hub-privacy-badge");
     var privacyTitle = document.getElementById("hub-privacy-title");
     var privacyDesc = document.getElementById("hub-privacy-desc");
     var privacyCta = document.getElementById("hub-privacy-cta");
     var termsCard = document.getElementById("hub-card-terms");
-    var termsBadge = document.getElementById("hub-terms-badge");
     var termsTitle = document.getElementById("hub-terms-title");
     var termsDesc = document.getElementById("hub-terms-desc");
     var termsCta = document.getElementById("hub-terms-cta");
@@ -222,13 +148,11 @@
       if (select && select.value !== lang) select.value = lang;
       if (subtitleEl) subtitleEl.textContent = copy.subtitle;
       if (leadEl) leadEl.textContent = copy.lead;
-      if (privacyBadge) privacyBadge.textContent = copy.legalBadge;
       if (privacyTitle) privacyTitle.textContent = copy.privacyTitle;
       if (privacyDesc) privacyDesc.textContent = copy.privacyDesc;
       if (privacyCta) privacyCta.textContent = copy.readDoc + " →";
       if (privacyCard) privacyCard.setAttribute("href", "./" + lang + "/privacy.html");
 
-      if (termsBadge) termsBadge.textContent = copy.legalBadge;
       if (termsTitle) termsTitle.textContent = copy.termsTitle;
       if (termsDesc) termsDesc.textContent = copy.termsDesc;
       if (termsCta) termsCta.textContent = copy.readDoc + " →";
@@ -236,12 +160,12 @@
 
       if (langsHeadingEl) langsHeadingEl.textContent = copy.allLangs;
 
-      var tiles = document.querySelectorAll(".lang-tile[data-lang]");
-      for (var t = 0; t < tiles.length; t++) {
-        if (tiles[t].getAttribute("data-lang") === lang) {
-          tiles[t].classList.add("is-current");
+      var rows = document.querySelectorAll(".lang-row[data-lang]");
+      for (var t = 0; t < rows.length; t++) {
+        if (rows[t].getAttribute("data-lang") === lang) {
+          rows[t].classList.add("is-current");
         } else {
-          tiles[t].classList.remove("is-current");
+          rows[t].classList.remove("is-current");
         }
       }
     }
@@ -256,9 +180,7 @@
     }
   }
 
-  initThemeToggle();
   initLanguageSelect();
   initToc();
-  initBackToTop();
   initHubPage();
 })();

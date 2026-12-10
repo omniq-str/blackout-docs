@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Política de Privacidade — Blackout</title>
   <meta name="description" content="Como o Blackout trata permissões, processamento local, teste gratuito de 7 dias e compras via Google Play.">
-  <meta name="theme-color" content="#0B0B0D">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="canonical" href="https://omniq-str.github.io/blackout-docs/pt-pt/privacy.html">
-  <link rel="alternate" hreflang="pt-BR" href="https://omniq-str.github.io/blackout-docs/pt-br/privacy.html">
-  <link rel="alternate" hreflang="pt-PT" href="https://omniq-str.github.io/blackout-docs/pt-pt/privacy.html">
+  <link rel="alternate" hreflang="de" href="https://omniq-str.github.io/blackout-docs/de/privacy.html">
   <link rel="alternate" hreflang="en" href="https://omniq-str.github.io/blackout-docs/en/privacy.html">
   <link rel="alternate" hreflang="es" href="https://omniq-str.github.io/blackout-docs/es/privacy.html">
   <link rel="alternate" hreflang="fr" href="https://omniq-str.github.io/blackout-docs/fr/privacy.html">
-  <link rel="alternate" hreflang="de" href="https://omniq-str.github.io/blackout-docs/de/privacy.html">
   <link rel="alternate" hreflang="it" href="https://omniq-str.github.io/blackout-docs/it/privacy.html">
-  <link rel="alternate" hreflang="ko" href="https://omniq-str.github.io/blackout-docs/ko/privacy.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://omniq-str.github.io/blackout-docs/pt-br/privacy.html">
+  <link rel="alternate" hreflang="pt-PT" href="https://omniq-str.github.io/blackout-docs/pt-pt/privacy.html">
   <link rel="alternate" hreflang="ja" href="https://omniq-str.github.io/blackout-docs/ja/privacy.html">
+  <link rel="alternate" hreflang="ko" href="https://omniq-str.github.io/blackout-docs/ko/privacy.html">
   <link rel="alternate" hreflang="x-default" href="https://omniq-str.github.io/blackout-docs/en/privacy.html">
   <link rel="stylesheet" href="../assets/css/legal.css">
 </head>
@@ -25,41 +26,35 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../index.html">
-        <svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0B0B0D" stroke="#2A2A32" stroke-width="2" />
-  <g fill="none" stroke="#FFC107" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="32" y1="13" x2="32" y2="21" />
-    <path d="M16 37 A16 16 0 0 1 48 37 Z" />
-    <path d="M25.5 37 A6.5 6.5 0 0 0 38.5 37" />
-  </g>
+        <svg class="brand-mark" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <line x1="12" y1="3" x2="12" y2="6.5" />
+  <path d="M5 14 A7 7 0 0 1 19 14 Z" />
+  <path d="M9.5 14 A2.5 2.5 0 0 0 14.5 14" />
 </svg>
         <span class="brand-text">
-          <span class="brand-name">BLACKOUT</span>
-          <span class="brand-tag">Centro Legal</span>
+          <span class="brand-name">Blackout</span>
+          <span class="brand-tag">Documentação Legal</span>
         </span>
       </a>
       <div class="header-actions">
-        <nav class="header-nav" aria-label="Centro Legal">
-          <a class="nav-pill" href="privacy.html" aria-current="page">Privacidade</a>
-          <a class="nav-pill" href="terms.html">Termos</a>
+        <nav class="header-nav" aria-label="Documentação Legal">
+          <a class="nav-link" href="privacy.html" aria-current="page">Privacidade</a>
+          <a class="nav-link" href="terms.html">Termos</a>
         </nav>
         <div class="lang-picker">
           <label class="sr-only" for="lang-select">Idioma</label>
           <select id="lang-select" class="lang-select" aria-label="Idioma">
-          <option value="../pt-br/privacy.html">Português (Brasil)</option>
-          <option value="../pt-pt/privacy.html" selected>Português (Portugal)</option>
+          <option value="../de/privacy.html">Deutsch</option>
           <option value="../en/privacy.html">English</option>
           <option value="../es/privacy.html">Español</option>
           <option value="../fr/privacy.html">Français</option>
-          <option value="../de/privacy.html">Deutsch</option>
           <option value="../it/privacy.html">Italiano</option>
-          <option value="../ko/privacy.html">한국어</option>
+          <option value="../pt-br/privacy.html">Português (Brasil)</option>
+          <option value="../pt-pt/privacy.html" selected>Português (Portugal)</option>
           <option value="../ja/privacy.html">日本語</option>
+          <option value="../ko/privacy.html">한국어</option>
           </select>
         </div>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" title="Alternar tema claro ou escuro" aria-pressed="false">
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        </button>
       </div>
     </div>
   </header>
@@ -86,9 +81,8 @@
       </aside>
       <article class="doc-article">
         <header class="doc-hero">
-          <span class="doc-kicker">Documento Legal</span>
           <h1 class="doc-title">Política de Privacidade — Blackout</h1>
-          <dl class="meta-grid">
+          <dl class="meta-list">
           <div class="meta-item"><dt>Aplicação</dt><dd>Blackout</dd></div>
           <div class="meta-item"><dt>Pacote Android</dt><dd><code>com.omniq.blackout</code></dd></div>
           <div class="meta-item"><dt>Programador</dt><dd>OmniQ</dd></div>
@@ -364,24 +358,20 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-top">
-        <span>© 2026 <strong>OmniQ</strong> · Blackout (<code>com.omniq.blackout</code>)</span>
+        <span>© 2026 OmniQ · Blackout (<code>com.omniq.blackout</code>)</span>
         <div class="footer-links">
-          <a href="../index.html">Centro Legal</a>
+          <a href="../index.html">Início</a>
           <a href="privacy.html">Política de Privacidade</a>
           <a href="terms.html">Termos de Utilização</a>
           <a href="mailto:omniq.str@gmail.com">Suporte: omniq.str@gmail.com</a>
-          <a href="../assets/fonts/OFL-Cinzel.txt">Fonte Cinzel ao abrigo da licença SIL OFL 1.1</a>
         </div>
       </div>
-      <div class="footer-langs" aria-label="Todos os idiomas disponíveis">
+      <div class="footer-langs" aria-label="Idiomas disponíveis">
         <span>Idioma:</span>
-        <a href="../pt-br/privacy.html">Português (Brasil)</a> <a href="../pt-pt/privacy.html" aria-current="true">Português (Portugal)</a> <a href="../en/privacy.html">English</a> <a href="../es/privacy.html">Español</a> <a href="../fr/privacy.html">Français</a> <a href="../de/privacy.html">Deutsch</a> <a href="../it/privacy.html">Italiano</a> <a href="../ko/privacy.html">한국어</a> <a href="../ja/privacy.html">日本語</a>
+        <a href="../de/privacy.html">Deutsch</a> <a href="../en/privacy.html">English</a> <a href="../es/privacy.html">Español</a> <a href="../fr/privacy.html">Français</a> <a href="../it/privacy.html">Italiano</a> <a href="../pt-br/privacy.html">Português (Brasil)</a> <a href="../pt-pt/privacy.html" aria-current="true">Português (Portugal)</a> <a href="../ja/privacy.html">日本語</a> <a href="../ko/privacy.html">한국어</a>
       </div>
     </div>
   </footer>
-  <button id="back-to-top" class="back-to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
-  </button>
   <script src="../assets/js/legal.js" defer></script>
 </body>
 </html>

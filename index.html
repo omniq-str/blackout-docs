@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Blackout — Legal Center</title>
+  <title>Blackout — Legal</title>
   <meta name="description" content="Official privacy, transparency, and terms documentation for the Blackout Android application, developed and maintained by OmniQ.">
-  <meta name="theme-color" content="#0B0B0D">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <link rel="canonical" href="https://omniq-str.github.io/blackout-docs/">
   <link rel="stylesheet" href="./assets/css/legal.css">
@@ -15,195 +16,178 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="./index.html">
-        <svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0B0B0D" stroke="#2A2A32" stroke-width="2" />
-  <g fill="none" stroke="#FFC107" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="32" y1="13" x2="32" y2="21" />
-    <path d="M16 37 A16 16 0 0 1 48 37 Z" />
-    <path d="M25.5 37 A6.5 6.5 0 0 0 38.5 37" />
-  </g>
+        <svg class="brand-mark" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <line x1="12" y1="3" x2="12" y2="6.5" />
+  <path d="M5 14 A7 7 0 0 1 19 14 Z" />
+  <path d="M9.5 14 A2.5 2.5 0 0 0 14.5 14" />
 </svg>
         <span class="brand-text">
-          <span class="brand-name">BLACKOUT</span>
-          <span class="brand-tag">Legal Center</span>
+          <span class="brand-name">Blackout</span>
+          <span class="brand-tag">Legal</span>
         </span>
       </a>
       <div class="header-actions">
         <nav class="header-nav" aria-label="Legal navigation">
-          <a class="nav-pill" href="./privacy.html">Privacy</a>
-          <a class="nav-pill" href="./terms.html">Terms</a>
+          <a class="nav-link" href="./privacy.html">Privacy</a>
+          <a class="nav-link" href="./terms.html">Terms</a>
         </nav>
         <div class="lang-picker">
           <label class="sr-only" for="hub-lang-select">Language</label>
           <select id="hub-lang-select" class="lang-select" aria-label="Language">
-          <option value="pt-br">Português (Brasil)</option>
-          <option value="pt-pt">Português (Portugal)</option>
+          <option value="de">Deutsch</option>
           <option value="en" selected>English</option>
           <option value="es">Español</option>
           <option value="fr">Français</option>
-          <option value="de">Deutsch</option>
           <option value="it">Italiano</option>
-          <option value="ko">한국어</option>
+          <option value="pt-br">Português (Brasil)</option>
+          <option value="pt-pt">Português (Portugal)</option>
           <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
           </select>
         </div>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light or dark theme" aria-pressed="false">
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        </button>
       </div>
     </div>
   </header>
   <main id="main-content" class="page-main">
     <div class="hub-shell">
       <section class="hub-hero">
-        <svg class="hub-emblem" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
-  <rect x="2" y="2" width="60" height="60" rx="18" fill="#141418" stroke="#2A2A32" stroke-width="2" />
-  <g fill="none" stroke="#FFC107" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="32" y1="13" x2="32" y2="21" />
-    <path d="M16 37 A16 16 0 0 1 48 37 Z" />
-    <path d="M25.5 37 A6.5 6.5 0 0 0 38.5 37" />
-  </g>
-</svg>
-        <h1 class="hub-title">BLACKOUT</h1>
+        <h1 class="hub-title">Blackout — Legal</h1>
         <p id="hub-subtitle" class="hub-subtitle">No accounts. No ads. No screen reading or capture.</p>
         <p id="hub-lead" class="hub-lead">Official privacy, transparency, and terms documentation for the Blackout Android application, developed and maintained by OmniQ.</p>
       </section>
 
-      <section class="hub-primary-grid" aria-label="Primary legal documents">
-        <a id="hub-card-privacy" class="hub-card" href="./en/privacy.html">
-          <div>
-            <span id="hub-privacy-badge" class="hub-card-badge">Legal Document</span>
-            <h2 id="hub-privacy-title">Privacy Policy</h2>
-            <p id="hub-privacy-desc">How Blackout handles permissions, local device processing, the 7-day free trial, and Google Play purchases.</p>
+      <section class="hub-docs" aria-label="Primary legal documents">
+        <a id="hub-card-privacy" class="hub-doc-row" href="./en/privacy.html">
+          <div class="hub-doc-body">
+            <h2 id="hub-privacy-title" class="hub-doc-title">Privacy Policy</h2>
+            <p id="hub-privacy-desc" class="hub-doc-desc">How Blackout handles permissions, local device processing, the 7-day free trial, and Google Play purchases.</p>
           </div>
-          <span id="hub-privacy-cta" class="hub-card-cta">Read document →</span>
+          <span id="hub-privacy-cta" class="hub-doc-cta">Read document →</span>
         </a>
-        <a id="hub-card-terms" class="hub-card" href="./en/terms.html">
-          <div>
-            <span id="hub-terms-badge" class="hub-card-badge">Legal Document</span>
-            <h2 id="hub-terms-title">Terms of Use</h2>
-            <p id="hub-terms-desc">Conditions for using Blackout, free features, the 7-day trial, lifetime Pro purchase, and hardware limitations.</p>
+        <a id="hub-card-terms" class="hub-doc-row" href="./en/terms.html">
+          <div class="hub-doc-body">
+            <h2 id="hub-terms-title" class="hub-doc-title">Terms of Use</h2>
+            <p id="hub-terms-desc" class="hub-doc-desc">Conditions for using Blackout, free features, the 7-day trial, lifetime Pro purchase, and hardware limitations.</p>
           </div>
-          <span id="hub-terms-cta" class="hub-card-cta">Read document →</span>
+          <span id="hub-terms-cta" class="hub-doc-cta">Read document →</span>
         </a>
       </section>
 
       <section class="hub-langs-section" aria-labelledby="hub-langs-title">
-        <h2 id="hub-langs-title" class="hub-langs-title">All available languages</h2>
-        <div class="lang-grid">
-          <div class="lang-tile" data-lang="pt-br">
-            <div class="lang-tile-head">
-              <span class="lang-tile-name">Português (Brasil)</span>
-              <span class="lang-tile-code">pt-BR</span>
+        <h2 id="hub-langs-title" class="hub-langs-title">Available languages</h2>
+        <ul class="lang-directory">
+          <li class="lang-row" data-lang="de">
+            <div class="lang-row-identity">
+              <span class="lang-row-name">Deutsch</span>
+              <span class="lang-row-code">de</span>
             </div>
-            <div class="lang-tile-links">
-              <a href="./pt-br/privacy.html">Política de Privacidade</a>
-              <a href="./pt-br/terms.html">Termos de Uso</a>
-            </div>
-          </div>
-          <div class="lang-tile" data-lang="pt-pt">
-            <div class="lang-tile-head">
-              <span class="lang-tile-name">Português (Portugal)</span>
-              <span class="lang-tile-code">pt-PT</span>
-            </div>
-            <div class="lang-tile-links">
-              <a href="./pt-pt/privacy.html">Política de Privacidade</a>
-              <a href="./pt-pt/terms.html">Termos de Utilização</a>
-            </div>
-          </div>
-          <div class="lang-tile" data-lang="en">
-            <div class="lang-tile-head">
-              <span class="lang-tile-name">English</span>
-              <span class="lang-tile-code">en</span>
-            </div>
-            <div class="lang-tile-links">
-              <a href="./en/privacy.html">Privacy Policy</a>
-              <a href="./en/terms.html">Terms of Use</a>
-            </div>
-          </div>
-          <div class="lang-tile" data-lang="es">
-            <div class="lang-tile-head">
-              <span class="lang-tile-name">Español</span>
-              <span class="lang-tile-code">es</span>
-            </div>
-            <div class="lang-tile-links">
-              <a href="./es/privacy.html">Política de Privacidad</a>
-              <a href="./es/terms.html">Términos de Uso</a>
-            </div>
-          </div>
-          <div class="lang-tile" data-lang="fr">
-            <div class="lang-tile-head">
-              <span class="lang-tile-name">Français</span>
-              <span class="lang-tile-code">fr</span>
-            </div>
-            <div class="lang-tile-links">
-              <a href="./fr/privacy.html">Politique de confidentialité</a>
-              <a href="./fr/terms.html">Conditions d&#x27;utilisation</a>
-            </div>
-          </div>
-          <div class="lang-tile" data-lang="de">
-            <div class="lang-tile-head">
-              <span class="lang-tile-name">Deutsch</span>
-              <span class="lang-tile-code">de</span>
-            </div>
-            <div class="lang-tile-links">
+            <div class="lang-row-links">
               <a href="./de/privacy.html">Datenschutzerklärung</a>
               <a href="./de/terms.html">Nutzungsbedingungen</a>
             </div>
-          </div>
-          <div class="lang-tile" data-lang="it">
-            <div class="lang-tile-head">
-              <span class="lang-tile-name">Italiano</span>
-              <span class="lang-tile-code">it</span>
+          </li>
+          <li class="lang-row" data-lang="en">
+            <div class="lang-row-identity">
+              <span class="lang-row-name">English</span>
+              <span class="lang-row-code">en</span>
             </div>
-            <div class="lang-tile-links">
+            <div class="lang-row-links">
+              <a href="./en/privacy.html">Privacy Policy</a>
+              <a href="./en/terms.html">Terms of Use</a>
+            </div>
+          </li>
+          <li class="lang-row" data-lang="es">
+            <div class="lang-row-identity">
+              <span class="lang-row-name">Español</span>
+              <span class="lang-row-code">es</span>
+            </div>
+            <div class="lang-row-links">
+              <a href="./es/privacy.html">Política de Privacidad</a>
+              <a href="./es/terms.html">Términos de Uso</a>
+            </div>
+          </li>
+          <li class="lang-row" data-lang="fr">
+            <div class="lang-row-identity">
+              <span class="lang-row-name">Français</span>
+              <span class="lang-row-code">fr</span>
+            </div>
+            <div class="lang-row-links">
+              <a href="./fr/privacy.html">Politique de confidentialité</a>
+              <a href="./fr/terms.html">Conditions d&#x27;utilisation</a>
+            </div>
+          </li>
+          <li class="lang-row" data-lang="it">
+            <div class="lang-row-identity">
+              <span class="lang-row-name">Italiano</span>
+              <span class="lang-row-code">it</span>
+            </div>
+            <div class="lang-row-links">
               <a href="./it/privacy.html">Informativa sulla privacy</a>
               <a href="./it/terms.html">Termini di utilizzo</a>
             </div>
-          </div>
-          <div class="lang-tile" data-lang="ko">
-            <div class="lang-tile-head">
-              <span class="lang-tile-name">한국어</span>
-              <span class="lang-tile-code">ko</span>
+          </li>
+          <li class="lang-row" data-lang="pt-br">
+            <div class="lang-row-identity">
+              <span class="lang-row-name">Português (Brasil)</span>
+              <span class="lang-row-code">pt-BR</span>
             </div>
-            <div class="lang-tile-links">
-              <a href="./ko/privacy.html">개인정보 처리방침</a>
-              <a href="./ko/terms.html">이용약관</a>
+            <div class="lang-row-links">
+              <a href="./pt-br/privacy.html">Política de Privacidade</a>
+              <a href="./pt-br/terms.html">Termos de Uso</a>
             </div>
-          </div>
-          <div class="lang-tile" data-lang="ja">
-            <div class="lang-tile-head">
-              <span class="lang-tile-name">日本語</span>
-              <span class="lang-tile-code">ja</span>
+          </li>
+          <li class="lang-row" data-lang="pt-pt">
+            <div class="lang-row-identity">
+              <span class="lang-row-name">Português (Portugal)</span>
+              <span class="lang-row-code">pt-PT</span>
             </div>
-            <div class="lang-tile-links">
+            <div class="lang-row-links">
+              <a href="./pt-pt/privacy.html">Política de Privacidade</a>
+              <a href="./pt-pt/terms.html">Termos de Utilização</a>
+            </div>
+          </li>
+          <li class="lang-row" data-lang="ja">
+            <div class="lang-row-identity">
+              <span class="lang-row-name">日本語</span>
+              <span class="lang-row-code">ja</span>
+            </div>
+            <div class="lang-row-links">
               <a href="./ja/privacy.html">プライバシーポリシー</a>
               <a href="./ja/terms.html">利用規約</a>
             </div>
-          </div>
-        </div>
+          </li>
+          <li class="lang-row" data-lang="ko">
+            <div class="lang-row-identity">
+              <span class="lang-row-name">한국어</span>
+              <span class="lang-row-code">ko</span>
+            </div>
+            <div class="lang-row-links">
+              <a href="./ko/privacy.html">개인정보 처리방침</a>
+              <a href="./ko/terms.html">이용약관</a>
+            </div>
+          </li>
+        </ul>
       </section>
     </div>
   </main>
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-top">
-        <span>© 2026 <strong>OmniQ</strong> · Blackout (<code>com.omniq.blackout</code>)</span>
+        <span>© 2026 OmniQ · Blackout (<code>com.omniq.blackout</code>)</span>
         <div class="footer-links">
-          <a href="./index.html">Legal Center</a>
+          <a href="./index.html">Overview</a>
           <a href="./privacy.html">Privacy Policy</a>
           <a href="./terms.html">Terms of Use</a>
           <a href="mailto:omniq.str@gmail.com">Support: omniq.str@gmail.com</a>
-          <a href="./assets/fonts/OFL-Cinzel.txt">Cinzel font licensed under SIL OFL 1.1</a>
         </div>
       </div>
-      <div class="footer-langs" aria-label="All available languages">
+      <div class="footer-langs" aria-label="Available languages">
         <span>Language:</span>
-        <a href="./pt-br/privacy.html">Português (Brasil)</a> <a href="./pt-pt/privacy.html">Português (Portugal)</a> <a href="./en/privacy.html">English</a> <a href="./es/privacy.html">Español</a> <a href="./fr/privacy.html">Français</a> <a href="./de/privacy.html">Deutsch</a> <a href="./it/privacy.html">Italiano</a> <a href="./ko/privacy.html">한국어</a> <a href="./ja/privacy.html">日本語</a>
+        <a href="./de/privacy.html">Deutsch</a> <a href="./en/privacy.html">English</a> <a href="./es/privacy.html">Español</a> <a href="./fr/privacy.html">Français</a> <a href="./it/privacy.html">Italiano</a> <a href="./pt-br/privacy.html">Português (Brasil)</a> <a href="./pt-pt/privacy.html">Português (Portugal)</a> <a href="./ja/privacy.html">日本語</a> <a href="./ko/privacy.html">한국어</a>
       </div>
     </div>
   </footer>
-  <script id="hub-i18n" type="application/json">{"pt-br": {"subtitle": "Sem contas. Sem anúncios. Sem captura ou leitura de tela.", "lead": "Documentação oficial de transparência, privacidade e condições de uso do aplicativo Blackout para Android, mantido pela OmniQ.", "legalBadge": "Documento Legal", "privacyTitle": "Política de Privacidade", "privacyDesc": "Como o Blackout trata permissões, processamento local, teste gratuito de 7 dias e compras via Google Play.", "termsTitle": "Termos de Uso", "termsDesc": "Condições de uso do Blackout, recursos gratuitos, teste de 7 dias, compra vitalícia Pro e limitações técnicas.", "readDoc": "Ler documento", "allLangs": "Todos os idiomas disponíveis"}, "pt-pt": {"subtitle": "Sem contas. Sem anúncios. Sem captura nem leitura do ecrã.", "lead": "Documentação oficial de transparência, privacidade e condições de utilização da aplicação Blackout para Android, mantida pela OmniQ.", "legalBadge": "Documento Legal", "privacyTitle": "Política de Privacidade", "privacyDesc": "Como o Blackout trata permissões, processamento local, teste gratuito de 7 dias e compras via Google Play.", "termsTitle": "Termos de Utilização", "termsDesc": "Condições de utilização do Blackout, funcionalidades gratuitas, teste de 7 dias, compra vitalícia Pro e limites técnicos.", "readDoc": "Ler documento", "allLangs": "Todos os idiomas disponíveis"}, "en": {"subtitle": "No accounts. No ads. No screen reading or capture.", "lead": "Official privacy, transparency, and terms documentation for the Blackout Android application, developed and maintained by OmniQ.", "legalBadge": "Legal Document", "privacyTitle": "Privacy Policy", "privacyDesc": "How Blackout handles permissions, local device processing, the 7-day free trial, and Google Play purchases.", "termsTitle": "Terms of Use", "termsDesc": "Conditions for using Blackout, free features, the 7-day trial, lifetime Pro purchase, and hardware limitations.", "readDoc": "Read document", "allLangs": "All available languages"}, "es": {"subtitle": "Sin cuentas. Sin anuncios. Sin lectura ni captura de pantalla.", "lead": "Documentación oficial de transparencia, privacidad y condiciones de uso de la aplicación Blackout para Android, desarrollada por OmniQ.", "legalBadge": "Documento Legal", "privacyTitle": "Política de Privacidad", "privacyDesc": "Cómo trata Blackout los permisos, el procesamiento local, la prueba gratuita de 7 días y las compras en Google Play.", "termsTitle": "Términos de Uso", "termsDesc": "Condiciones de uso de Blackout, funciones gratuitas, prueba de 7 días, compra vitalicia Pro y límites técnicos.", "readDoc": "Leer documento", "allLangs": "Todos los idiomas disponibles"}, "fr": {"subtitle": "Sans compte. Sans publicité. Sans lecture ni capture d'écran.", "lead": "Documentation officielle relative à la confidentialité et aux conditions d'utilisation de l'application Android Blackout, éditée par OmniQ.", "legalBadge": "Document juridique", "privacyTitle": "Politique de confidentialité", "privacyDesc": "Comment Blackout gère les autorisations, le traitement local, l'essai gratuit de 7 jours et les achats sur Google Play.", "termsTitle": "Conditions d'utilisation", "termsDesc": "Conditions d'utilisation de Blackout, fonctions gratuites, essai de 7 jours, achat à vie Pro et limites matérielles.", "readDoc": "Lire le document", "allLangs": "Toutes les langues disponibles"}, "de": {"subtitle": "Keine Konten. Keine Werbung. Kein Auslesen des Bildschirms.", "lead": "Offizielle Datenschutz- und Nutzungsdokumentation der Android-App Blackout, entwickelt und betrieben von OmniQ.", "legalBadge": "Rechtsdokument", "privacyTitle": "Datenschutzerklärung", "privacyDesc": "Wie Blackout Berechtigungen, lokale Verarbeitung, den kostenlosen 7-Tage-Test und Google Play-Käufe handhabt.", "termsTitle": "Nutzungsbedingungen", "termsDesc": "Bedingungen für die Nutzung von Blackout, kostenlose Funktionen, 7-Tage-Test, Lifetime-Pro-Kauf und Systemgrenzen.", "readDoc": "Dokument lesen", "allLangs": "Alle verfügbaren Sprachen"}, "it": {"subtitle": "Nessun account. Nessuna pubblicità. Nessuna lettura dello schermo.", "lead": "Documentazione ufficiale su privacy, trasparenza e condizioni d'uso dell'app Android Blackout, sviluppata da OmniQ.", "legalBadge": "Documento Legale", "privacyTitle": "Informativa sulla privacy", "privacyDesc": "Come Blackout gestisce permessi, elaborazione locale, prova gratuita di 7 giorni e acquisti su Google Play.", "termsTitle": "Termini di utilizzo", "termsDesc": "Condizioni d'uso di Blackout, funzioni gratuite, prova di 7 giorni, acquisto a vita Pro e limiti tecnici.", "readDoc": "Leggi il documento", "allLangs": "Tutte le lingue disponibili"}, "ko": {"subtitle": "계정 불필요. 광고 없음. 화면 읽기 및 캡처 없음.", "lead": "OmniQ가 개발한 Android 유틸리티 앱 Blackout의 공식 개인정보 처리방침 및 이용약관 문서입니다.", "legalBadge": "법적 문서", "privacyTitle": "개인정보 처리방침", "privacyDesc": "Blackout의 권한 처리, 기기 내 로컬 처리, 7일 무료 체험 및 Google Play 결제 처리 방식 안내.", "termsTitle": "이용약관", "termsDesc": "Blackout 앱 이용 조건, 무료 기능, 7일 체험, Pro 평생 이용권 구매 및 하드웨어 제약 사항 안내.", "readDoc": "문서 보기", "allLangs": "지원 언어 전체"}, "ja": {"subtitle": "アカウント不要。広告なし。画面の読み取り・取得は一切なし。", "lead": "OmniQ が開発・提供する Android アプリ Blackout の公式プライバシーポリシーおよび利用規約ページです。", "legalBadge": "法的文書", "privacyTitle": "プライバシーポリシー", "privacyDesc": "Blackout における権限の扱い、端末内ローカル処理、7日間無料トライアルおよび Google Play 決済の説明。", "termsTitle": "利用規約", "termsDesc": "Blackout の利用条件、無料機能、7日間トライアル、Pro買い切り版、および端末・OS上の制約について。", "readDoc": "文書を読む", "allLangs": "対応言語一覧"}}</script>
+  <script id="hub-i18n" type="application/json">{"de": {"subtitle": "Keine Konten. Keine Werbung. Kein Auslesen des Bildschirms.", "lead": "Offizielle Datenschutz- und Nutzungsdokumentation der Android-App Blackout, entwickelt und betrieben von OmniQ.", "privacyTitle": "Datenschutzerklärung", "privacyDesc": "Wie Blackout Berechtigungen, lokale Verarbeitung, den kostenlosen 7-Tage-Test und Google Play-Käufe handhabt.", "termsTitle": "Nutzungsbedingungen", "termsDesc": "Bedingungen für die Nutzung von Blackout, kostenlose Funktionen, 7-Tage-Test, Lifetime-Pro-Kauf und Systemgrenzen.", "readDoc": "Dokument lesen", "allLangs": "Verfügbare Sprachen"}, "en": {"subtitle": "No accounts. No ads. No screen reading or capture.", "lead": "Official privacy, transparency, and terms documentation for the Blackout Android application, developed and maintained by OmniQ.", "privacyTitle": "Privacy Policy", "privacyDesc": "How Blackout handles permissions, local device processing, the 7-day free trial, and Google Play purchases.", "termsTitle": "Terms of Use", "termsDesc": "Conditions for using Blackout, free features, the 7-day trial, lifetime Pro purchase, and hardware limitations.", "readDoc": "Read document", "allLangs": "Available languages"}, "es": {"subtitle": "Sin cuentas. Sin anuncios. Sin lectura ni captura de pantalla.", "lead": "Documentación oficial de transparencia, privacidad y condiciones de uso de la aplicación Blackout para Android, desarrollada por OmniQ.", "privacyTitle": "Política de Privacidad", "privacyDesc": "Cómo trata Blackout los permisos, el procesamiento local, la prueba gratuita de 7 días y las compras en Google Play.", "termsTitle": "Términos de Uso", "termsDesc": "Condiciones de uso de Blackout, funciones gratuitas, prueba de 7 días, compra vitalicia Pro y límites técnicos.", "readDoc": "Leer documento", "allLangs": "Idiomas disponibles"}, "fr": {"subtitle": "Sans compte. Sans publicité. Sans lecture ni capture d'écran.", "lead": "Documentation officielle relative à la confidentialité et aux conditions d'utilisation de l'application Android Blackout, éditée par OmniQ.", "privacyTitle": "Politique de confidentialité", "privacyDesc": "Comment Blackout gère les autorisations, le traitement local, l'essai gratuit de 7 jours et les achats sur Google Play.", "termsTitle": "Conditions d'utilisation", "termsDesc": "Conditions d'utilisation de Blackout, fonctions gratuites, essai de 7 jours, achat à vie Pro et limites matérielles.", "readDoc": "Lire le document", "allLangs": "Langues disponibles"}, "it": {"subtitle": "Nessun account. Nessuna pubblicità. Nessuna lettura dello schermo.", "lead": "Documentazione ufficiale su privacy, trasparenza e condizioni d'uso dell'app Android Blackout, sviluppata da OmniQ.", "privacyTitle": "Informativa sulla privacy", "privacyDesc": "Come Blackout gestisce permessi, elaborazione locale, prova gratuita di 7 giorni e acquisti su Google Play.", "termsTitle": "Termini di utilizzo", "termsDesc": "Condizioni d'uso di Blackout, funzioni gratuite, prova di 7 giorni, acquisto a vita Pro e limiti tecnici.", "readDoc": "Leggi il documento", "allLangs": "Lingue disponibili"}, "pt-br": {"subtitle": "Sem contas. Sem anúncios. Sem captura ou leitura de tela.", "lead": "Documentação oficial de transparência, privacidade e condições de uso do aplicativo Blackout para Android, mantido pela OmniQ.", "privacyTitle": "Política de Privacidade", "privacyDesc": "Como o Blackout trata permissões, processamento local, teste gratuito de 7 dias e compras via Google Play.", "termsTitle": "Termos de Uso", "termsDesc": "Condições de uso do Blackout, recursos gratuitos, teste de 7 dias, compra vitalícia Pro e limitações técnicas.", "readDoc": "Ler documento", "allLangs": "Idiomas disponíveis"}, "pt-pt": {"subtitle": "Sem contas. Sem anúncios. Sem captura nem leitura do ecrã.", "lead": "Documentação oficial de transparência, privacidade e condições de utilização da aplicação Blackout para Android, mantida pela OmniQ.", "privacyTitle": "Política de Privacidade", "privacyDesc": "Como o Blackout trata permissões, processamento local, teste gratuito de 7 dias e compras via Google Play.", "termsTitle": "Termos de Utilização", "termsDesc": "Condições de utilização do Blackout, funcionalidades gratuitas, teste de 7 dias, compra vitalícia Pro e limites técnicos.", "readDoc": "Ler documento", "allLangs": "Idiomas disponíveis"}, "ja": {"subtitle": "アカウント不要。広告なし。画面の読み取り・取得は一切なし。", "lead": "OmniQ が開発・提供する Android アプリ Blackout の公式プライバシーポリシーおよび利用規約ページです。", "privacyTitle": "プライバシーポリシー", "privacyDesc": "Blackout における権限の扱い、端末内ローカル処理、7日間無料トライアルおよび Google Play 決済の説明。", "termsTitle": "利用規約", "termsDesc": "Blackout の利用条件、無料機能、7日間トライアル、Pro買い切り版、および端末・OS上の制約について。", "readDoc": "文書を読む", "allLangs": "対応言語"}, "ko": {"subtitle": "계정 불필요. 광고 없음. 화면 읽기 및 캡처 없음.", "lead": "OmniQ가 개발한 Android 유틸리티 앱 Blackout의 공식 개인정보 처리방침 및 이용약관 문서입니다.", "privacyTitle": "개인정보 처리방침", "privacyDesc": "Blackout의 권한 처리, 기기 내 로컬 처리, 7일 무료 체험 및 Google Play 결제 처리 방식 안내.", "termsTitle": "이용약관", "termsDesc": "Blackout 앱 이용 조건, 무료 기능, 7일 체험, Pro 평생 이용권 구매 및 하드웨어 제약 사항 안내.", "readDoc": "문서 보기", "allLangs": "지원 언어"}}</script>
   <script src="./assets/js/legal.js" defer></script>
 </body>
 </html>
