@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Blackout">
+  <!-- Fundo escuro oficial do Blackout com borda sutil -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0B0B0D" stroke="#2A2A32" stroke-width="2" />
+  <!-- Luminária pendente Dome oficial em dourado (#FFC107) -->
+  <g fill="none" stroke="#FFC107" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Haste superior -->
+    <line x1="32" y1="13" x2="32" y2="21" />
+    <!-- Cúpula semicircular -->
+    <path d="M16 37 A16 16 0 0 1 48 37 Z" />
+    <!-- Bulbo inferior -->
+    <path d="M25.5 37 A6.5 6.5 0 0 0 38.5 37" />
+  </g>
+</svg>

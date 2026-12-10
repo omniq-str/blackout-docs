@@ -1,0 +1,1127 @@
+/* ==========================================================================
+   Blackout Legal Docs — Folha de Estilo Principal
+   Identidade visual oficial: tema escuro OLED (#0B0B0D), cartões (#1A1A1E),
+   acento dourado Dome (#FFC107) e tipografia Cinzel auto-hospedada.
+   Suporta modo claro opcional, responsividade de 320px a 4K, CJK e impressão.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Fonte local Cinzel (SIL OFL 1.1) — sem requisições externas/Google Fonts
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Cinzel";
+  src: url("../fonts/cinzel-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   2. Variáveis de tema (Escuro padrão e Claro editorial)
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0d;
+  --surface: #141418;
+  --card: #1a1a1e;
+  --card-hover: #212127;
+  --border: #2a2a32;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text: #eaeaef;
+  --heading: #f7f7fa;
+  --muted: #9d9da8;
+  --accent: #ffc107;
+  --accent-hover: #ffd54f;
+  --accent-soft: rgba(255, 193, 7, 0.12);
+  --accent-border: rgba(255, 193, 7, 0.34);
+  --code-bg: #22222a;
+  --code-text: #f5d782;
+  --header-bg: rgba(11, 11, 13, 0.9);
+  --table-stripe: rgba(255, 255, 255, 0.022);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --header-offset: 5.25rem;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --card-hover: #f2efe8;
+  --border: #e5e1d8;
+  --border-subtle: rgba(17, 17, 21, 0.08);
+  --text: #1e1e24;
+  --heading: #111115;
+  --muted: #5c5c68;
+  --accent: #9a6700;
+  --accent-hover: #7d5200;
+  --accent-soft: rgba(154, 103, 0, 0.09);
+  --accent-border: rgba(154, 103, 0, 0.3);
+  --code-bg: #f0ede6;
+  --code-text: #744900;
+  --header-bg: rgba(248, 247, 244, 0.92);
+  --table-stripe: rgba(17, 17, 21, 0.025);
+  --shadow: 0 10px 28px rgba(17, 17, 21, 0.07);
+}
+
+/* Pilhas de fontes nativas para idiomas CJK sem distorcer legibilidade */
+html[lang="ko"] {
+  --font-sans: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+}
+
+html[lang="ja"] {
+  --font-sans: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", system-ui, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   3. Reset estrutural e base tipográfica
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  /* overflow-x: clip evita rolagem horizontal sem quebrar position: sticky */
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--code-bg);
+  color: var(--code-text);
+  padding: 0.14em 0.42em;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   4. Link de acessibilidade ("Pular para o conteúdo")
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.65rem 1rem;
+  background: var(--accent);
+  color: #0b0b0d;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. Cabeçalho fixo (sticky) e barra de ações
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0.75rem max(1rem, env(safe-area-inset-right)) 0.75rem max(1rem, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--heading);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.brand:hover {
+  color: var(--accent);
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+}
+
+.brand-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.header-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.2rem;
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.72rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-pill:hover {
+  color: var(--heading);
+  background-color: var(--card-hover);
+}
+
+.nav-pill[aria-current="page"] {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.lang-picker {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lang-select {
+  appearance: auto;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.44rem 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  min-height: 36px;
+  max-width: 100%;
+}
+
+.lang-select:hover {
+  border-color: var(--accent-border);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme="light"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   7. Container principal de leitura e layout em duas colunas (Desktop)
+   -------------------------------------------------------------------------- */
+.page-main {
+  flex: 1 0 auto;
+  width: 100%;
+  padding: 2rem max(1rem, env(safe-area-inset-right)) 3.5rem max(1rem, env(safe-area-inset-left));
+}
+
+.doc-shell {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Sumário lateral no desktop */
+.toc-desktop {
+  display: none;
+}
+
+.toc-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.toc-list a {
+  display: block;
+  padding: 0.36rem 0.65rem;
+  border-left: 2px solid var(--border);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 0 8px 8px 0;
+}
+
+.toc-list a:hover {
+  color: var(--heading);
+  background-color: var(--surface);
+}
+
+.toc-list a.is-active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background-color: var(--accent-soft);
+  font-weight: 600;
+}
+
+/* Sumário retrátil para smartphones e tablets */
+.toc-mobile {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin: 1.5rem 0 2rem;
+}
+
+.toc-mobile summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--heading);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.toc-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-mobile summary::after {
+  content: "+";
+  font-size: 1.15rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.toc-mobile[open] summary::after {
+  content: "−";
+}
+
+.toc-mobile .toc-list {
+  padding: 0 0.75rem 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.65rem;
+}
+
+.doc-article {
+  min-width: 0;
+  max-width: 78ch;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   8. Cabeçalho do documento (Hero) e cartões de metadados
+   -------------------------------------------------------------------------- */
+.doc-hero {
+  margin-bottom: 1.75rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.doc-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.7rem;
+  margin-bottom: 0.85rem;
+  border-radius: 999px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  max-width: 100%;
+}
+
+.doc-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 4.2vw, 2.2rem);
+  line-height: 1.24;
+  letter-spacing: 0.02em;
+  color: var(--heading);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+html[lang="ko"] .doc-title,
+html[lang="ja"] .doc-title {
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  font-weight: 800;
+}
+
+.meta-grid {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.85rem 1.25rem;
+}
+
+.meta-item {
+  min-width: 0;
+}
+
+.meta-item dt {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 0 0 0.15rem;
+}
+
+.meta-item dd {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   9. Seções legais, títulos, parágrafos e listas
+   -------------------------------------------------------------------------- */
+.legal-section {
+  padding-top: 1.75rem;
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--border-subtle);
+  scroll-margin-top: var(--header-offset);
+}
+
+.legal-section:first-of-type {
+  margin-top: 0;
+}
+
+.legal-section h2 {
+  margin: 0 0 0.95rem;
+  font-size: clamp(1.18rem, 2.2vw, 1.45rem);
+  font-weight: 750;
+  line-height: 1.32;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.legal-section h3 {
+  margin: 1.5rem 0 0.7rem;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--heading);
+  scroll-margin-top: var(--header-offset);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.legal-section p {
+  margin: 0 0 0.95rem;
+}
+
+.legal-section p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-section strong {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.legal-section ul {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.35rem;
+}
+
+.legal-section li {
+  margin-bottom: 0.55rem;
+  padding-left: 0.15rem;
+}
+
+.legal-section li::marker {
+  color: var(--accent);
+}
+
+.legal-section li > ul {
+  margin-top: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.doc-link {
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   10. Tabelas responsivas (Desktop: tabela; Smartphone < 680px: cartões)
+   -------------------------------------------------------------------------- */
+.table-wrap {
+  margin: 1.15rem 0 1.25rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.legal-table thead th {
+  background-color: var(--surface);
+  color: var(--heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.8rem 0.95rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-table tbody td {
+  padding: 0.82rem 0.95rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-wrap: anywhere;
+}
+
+.legal-table tbody tr:nth-child(even) {
+  background-color: var(--table-stripe);
+}
+
+.legal-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Modo cartão abaixo de 680px para eliminar rolagem horizontal em telas estreitas */
+@media (max-width: 679px) {
+  .table-wrap {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .legal-table,
+  .legal-table tbody,
+  .legal-table tr,
+  .legal-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .legal-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .legal-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .legal-table tbody tr {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 0.95rem;
+  }
+
+  .legal-table tbody tr:nth-child(even) {
+    background-color: var(--card);
+  }
+
+  .legal-table tbody td {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .legal-table tbody td:first-child {
+    padding-top: 0;
+  }
+
+  .legal-table tbody td:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .legal-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Central Legal (index.html) e página 404
+   -------------------------------------------------------------------------- */
+.hub-shell {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.hub-hero {
+  text-align: center;
+  padding: 1rem 0 2rem;
+}
+
+.hub-emblem {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  filter: drop-shadow(0 6px 20px rgba(255, 193, 7, 0.22));
+}
+
+.hub-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
+  letter-spacing: 0.14em;
+  color: var(--heading);
+}
+
+.hub-subtitle {
+  margin: 0 auto 0.65rem;
+  max-width: 58ch;
+  font-size: 1.08rem;
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.hub-lead {
+  margin: 0 auto;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.hub-primary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 2.5rem;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem 1.45rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.hub-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  background-color: var(--card-hover);
+  color: var(--text);
+}
+
+.hub-card-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.hub-card h2 {
+  margin: 0.5rem 0 0.45rem;
+  font-size: 1.25rem;
+  color: var(--heading);
+}
+
+.hub-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.hub-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.hub-langs-section {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hub-langs-title {
+  margin: 0 0 1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 0.85rem;
+}
+
+.lang-tile {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.lang-tile.is-current {
+  border-color: var(--accent-border);
+  background-color: var(--accent-soft);
+}
+
+.lang-tile-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.lang-tile-name {
+  font-weight: 700;
+  color: var(--heading);
+  font-size: 0.98rem;
+}
+
+.lang-tile-code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.lang-tile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  font-size: 0.86rem;
+}
+
+.error-box {
+  max-width: 580px;
+  margin: 3rem auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.error-code {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--accent);
+  margin: 0 0 0.4rem;
+  line-height: 1.1;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.25rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: #0b0b0d;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  color: #0b0b0d;
+}
+
+/* --------------------------------------------------------------------------
+   12. Rodapé e botão flutuante "Voltar ao topo"
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+  padding: 1.65rem max(1rem, env(safe-area-inset-right)) max(1.65rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+}
+
+.footer-langs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.footer-langs a[aria-current="true"] {
+  color: var(--heading);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-to-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1.1rem, env(safe-area-inset-bottom));
+  z-index: 90;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background-color: var(--card);
+  color: var(--accent);
+  box-shadow: var(--shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.16s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background-color: var(--card-hover);
+}
+
+/* --------------------------------------------------------------------------
+   13. Media queries: Desktop largo, Smartphones estreitos e Acessibilidade
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .page-main {
+    padding-top: 2.5rem;
+  }
+
+  .doc-shell {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+
+  .toc-desktop {
+    display: block;
+    position: sticky;
+    top: var(--header-offset);
+    align-self: start;
+    max-height: calc(100vh - var(--header-offset) - 1.5rem);
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+
+  .toc-mobile {
+    display: none;
+  }
+
+  .doc-article {
+    margin: 0;
+  }
+}
+
+@media (max-width: 479px) {
+  .header-inner {
+    padding-block: 0.65rem;
+  }
+
+  .brand-tag {
+    display: none;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .meta-grid {
+    grid-template-columns: 1fr;
+    padding: 0.9rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Estilos de impressão (@media print)
+   -------------------------------------------------------------------------- */
+@media print {
+  :root,
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --border: #d0d0d0;
+    --border-subtle: #e2e2e2;
+    --text: #111111;
+    --heading: #000000;
+    --muted: #444444;
+    --accent: #000000;
+    --code-bg: #f4f4f4;
+    --code-text: #111111;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  .site-header,
+  .toc-desktop,
+  .toc-mobile,
+  .back-to-top,
+  .footer-langs {
+    display: none !important;
+  }
+
+  .page-main {
+    padding: 0;
+  }
+
+  .doc-shell,
+  .doc-article {
+    display: block;
+    max-width: 100%;
+  }
+
+  .legal-section h2,
+  .legal-section h3,
+  .legal-table tbody tr {
+    break-inside: avoid;
+  }
+
+  .table-wrap {
+    overflow: visible;
+  }
+}

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>プライバシーポリシー — Blackout</title>
+  <meta name="description" content="Blackout における権限の扱い、端末内ローカル処理、7日間無料トライアルおよび Google Play 決済の説明。">
+  <meta name="theme-color" content="#0B0B0D">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="canonical" href="https://omniq-str.github.io/blackout-docs/ja/privacy.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://omniq-str.github.io/blackout-docs/pt-br/privacy.html">
+  <link rel="alternate" hreflang="pt-PT" href="https://omniq-str.github.io/blackout-docs/pt-pt/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://omniq-str.github.io/blackout-docs/en/privacy.html">
+  <link rel="alternate" hreflang="es" href="https://omniq-str.github.io/blackout-docs/es/privacy.html">
+  <link rel="alternate" hreflang="fr" href="https://omniq-str.github.io/blackout-docs/fr/privacy.html">
+  <link rel="alternate" hreflang="de" href="https://omniq-str.github.io/blackout-docs/de/privacy.html">
+  <link rel="alternate" hreflang="it" href="https://omniq-str.github.io/blackout-docs/it/privacy.html">
+  <link rel="alternate" hreflang="ko" href="https://omniq-str.github.io/blackout-docs/ko/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://omniq-str.github.io/blackout-docs/ja/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://omniq-str.github.io/blackout-docs/en/privacy.html">
+  <link rel="stylesheet" href="../assets/css/legal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0B0B0D" stroke="#2A2A32" stroke-width="2" />
+  <g fill="none" stroke="#FFC107" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="32" y1="13" x2="32" y2="21" />
+    <path d="M16 37 A16 16 0 0 1 48 37 Z" />
+    <path d="M25.5 37 A6.5 6.5 0 0 0 38.5 37" />
+  </g>
+</svg>
+        <span class="brand-text">
+          <span class="brand-name">BLACKOUT</span>
+          <span class="brand-tag">法的情報</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="header-nav" aria-label="法的情報">
+          <a class="nav-pill" href="privacy.html" aria-current="page">プライバシー</a>
+          <a class="nav-pill" href="terms.html">利用規約</a>
+        </nav>
+        <div class="lang-picker">
+          <label class="sr-only" for="lang-select">言語</label>
+          <select id="lang-select" class="lang-select" aria-label="言語">
+          <option value="../pt-br/privacy.html">Português (Brasil)</option>
+          <option value="../pt-pt/privacy.html">Português (Portugal)</option>
+          <option value="../en/privacy.html">English</option>
+          <option value="../es/privacy.html">Español</option>
+          <option value="../fr/privacy.html">Français</option>
+          <option value="../de/privacy.html">Deutsch</option>
+          <option value="../it/privacy.html">Italiano</option>
+          <option value="../ko/privacy.html">한국어</option>
+          <option value="../ja/privacy.html" selected>日本語</option>
+          </select>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="ライト／ダークテーマ切替" title="ライト／ダークテーマ切替" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <div class="doc-shell">
+      <aside class="toc-desktop" aria-label="目次">
+        <p class="toc-title">目次</p>
+        <ul class="toc-list">
+          <li><a href="#sec-1">1. はじめに・適用範囲</a></li>
+          <li><a href="#sec-2">2. 収集しないデータ</a></li>
+          <li><a href="#sec-3">3. 端末内のみで処理されるデータ（ローカル処理）</a></li>
+          <li><a href="#sec-4">4. インターネット経由で収集・送信されるデータ（不正防止および購入）</a></li>
+          <li><a href="#sec-5">5. Android システム権限</a></li>
+          <li><a href="#sec-6">6. データの共有および第三者サービス事業者</a></li>
+          <li><a href="#sec-7">7. 処理の法的根拠（LGPD および GDPR）</a></li>
+          <li><a href="#sec-8">8. データの安全性および保護措置</a></li>
+          <li><a href="#sec-9">9. データの保持および削除</a></li>
+          <li><a href="#sec-10">10. データの越境移転</a></li>
+          <li><a href="#sec-11">11. データ主体の権利</a></li>
+          <li><a href="#sec-12">12. 子どものプライバシー</a></li>
+          <li><a href="#sec-13">13. 本プライバシーポリシーの改定</a></li>
+          <li><a href="#sec-14">14. お問い合わせ窓口およびプライバシー責任者</a></li>
+        </ul>
+      </aside>
+      <article class="doc-article">
+        <header class="doc-hero">
+          <span class="doc-kicker">法的文書</span>
+          <h1 class="doc-title">プライバシーポリシー — Blackout</h1>
+          <dl class="meta-grid">
+          <div class="meta-item"><dt>アプリ</dt><dd>Blackout</dd></div>
+          <div class="meta-item"><dt>Android パッケージ</dt><dd><code>com.omniq.blackout</code></dd></div>
+          <div class="meta-item"><dt>開発者</dt><dd>OmniQ</dd></div>
+          <div class="meta-item"><dt>お問い合わせ / サポート</dt><dd><a href="mailto:omniq.str@gmail.com">omniq.str@gmail.com</a></dd></div>
+          <div class="meta-item"><dt>最終更新日 / 発効日</dt><dd>2026年12月10日</dd></div>
+          </dl>
+          <details class="toc-mobile">
+            <summary>この文書の目次</summary>
+            <ul class="toc-list">
+          <li><a href="#sec-1">1. はじめに・適用範囲</a></li>
+          <li><a href="#sec-2">2. 収集しないデータ</a></li>
+          <li><a href="#sec-3">3. 端末内のみで処理されるデータ（ローカル処理）</a></li>
+          <li><a href="#sec-4">4. インターネット経由で収集・送信されるデータ（不正防止および購入）</a></li>
+          <li><a href="#sec-5">5. Android システム権限</a></li>
+          <li><a href="#sec-6">6. データの共有および第三者サービス事業者</a></li>
+          <li><a href="#sec-7">7. 処理の法的根拠（LGPD および GDPR）</a></li>
+          <li><a href="#sec-8">8. データの安全性および保護措置</a></li>
+          <li><a href="#sec-9">9. データの保持および削除</a></li>
+          <li><a href="#sec-10">10. データの越境移転</a></li>
+          <li><a href="#sec-11">11. データ主体の権利</a></li>
+          <li><a href="#sec-12">12. 子どものプライバシー</a></li>
+          <li><a href="#sec-13">13. 本プライバシーポリシーの改定</a></li>
+          <li><a href="#sec-14">14. お問い合わせ窓口およびプライバシー責任者</a></li>
+            </ul>
+          </details>
+        </header>
+      <section class="legal-section" id="sec-1" aria-labelledby="sec-1-title">
+        <h2 id="sec-1-title">1. はじめに・適用範囲</h2>
+        <p>本プライバシーポリシーは、<strong>OmniQ</strong> が開発・運営するアプリケーション <strong>Blackout</strong>（<code>com.omniq.blackout</code>）をユーザーが Android 端末にインストールして使用する際に、情報がどのようにアクセス、収集、利用、保管、保護および共有されるかを説明するものです。</p>
+        <p>本ポリシーは、<strong>Google Play ユーザーデータポリシー</strong>、開発者の法域において適用される<strong>ブラジル一般データ保護法（LGPD — 法律第13.709/2018号）</strong>および<strong>ブラジルインターネット基本法（<em>Marco Civil da Internet</em> — 法律第12.965/2014号）</strong>、ならびに EU <strong>一般データ保護規則（GDPR）</strong>や日本の<strong>個人情報保護法（APPI）</strong>など、これらと同等の国際的なデータ保護原則に準拠して作成されています。</p>
+        <p>Blackout はプライバシー保護とデータ最小化を重視して設計されています。</p>
+        <ul>
+          <li><strong>アカウント作成、ユーザー登録、ログインは一切不要です</strong>。</li>
+          <li><strong>広告を表示せず、広告・行動分析・アプリ間トラッキング用の SDK を一切使用しません</strong>。</li>
+          <li><strong>画面に表示されている内容を、読み取り、取得、記録、送信することは一切ありません</strong>。</li>
+        </ul>
+      </section>
+      <section class="legal-section" id="sec-2" aria-labelledby="sec-2-title">
+        <h2 id="sec-2-title">2. 収集しないデータ</h2>
+        <p>Blackout は、以下のいかなるデータも<strong>要求せず、アクセスせず、収集しません</strong>。</p>
+        <ul>
+          <li>登録情報または直接的な個人識別情報（氏名、マイナンバー等の公的個人識別番号、住所、電話番号、メールアドレス、パスワード）</li>
+          <li>画面の視覚的コンテンツ（スクリーンショット、画面録画、他のアプリが表示するテキスト）</li>
+          <li>他のアプリのメッセージや通知の内容</li>
+          <li>決済情報、クレジットカード番号、銀行口座情報、税務書類</li>
+          <li>正確な位置情報（GPS）またはおおよその位置情報（ネットワーク / Wi-Fi）</li>
+          <li>カメラ画像、マイク音声、連絡先一覧、通話履歴、SMS メッセージ、端末内に保存されたファイル</li>
+          <li>Android 広告 ID（<em>Advertising ID</em> / AAID）</li>
+        </ul>
+      </section>
+      <section class="legal-section" id="sec-3" aria-labelledby="sec-3-title">
+        <h2 id="sec-3-title">3. 端末内のみで処理されるデータ（ローカル処理）</h2>
+        <p>Blackout の動作情報の大部分はユーザーの端末内のみにとどまり、または揮発性メモリ（RAM）上で一時的にのみ処理され、外部サーバーへ送信されることはありません。</p>
+        <h3 id="sec-3-1">3.1. 端末内にローカル保存される設定</h3>
+        <p>ユーザーの設定内容は、アプリ専用のプライベート設定ファイル（<code>blackout_prefs.xml</code>）に端末内保存されます。これには以下が含まれます。</p>
+        <ul>
+          <li>選択したオーバーレイモード（<em>完全Blackout</em> または <em>ブルーライト軽減</em>）および点灯ジェスチャー</li>
+          <li>減光レベルおよびブルーライト軽減の強度</li>
+          <li>メディア一時停止タイマーの設定とローカル残余状態、および遅延開始カウントダウンの時間</li>
+          <li>ランプのビジュアルテーマ、触覚振動（ハプティクス）、クリック音のオプション</li>
+          <li>フローティングクイックトリガー（<em>画面端ハンドル</em> または <em>フローティングバブル</em>）の状態と位置、スマートトリガー設定、およびオーバーレイ表示要素（<em>時計とバッテリー</em>、<em>メディア操作</em>、<em>アプリアイコン</em>、個別の明るさ設定、焼き付き防止保護）の設定</li>
+          <li>初回機能紹介の完了状態</li>
+        </ul>
+        <p><strong>Android 自動バックアップ:</strong> ユーザーが Google アカウントの設定で Android 自動バックアップ（<em>Android Auto Backup</em>）または端末間データ移行を有効にしている場合、Android OS は Google が管理するバックアップに利用設定ファイル（<code>blackout_prefs.xml</code>）のみを含めることがあります。ライセンスおよび無料トライアルの状態を保持するローカルファイル（<code>blackout_pro.xml</code>）は、アプリの抽出およびバックアップ規則により、クラウドバックアップおよび端末間移行の対象から明示的に除外されています。</p>
+        <h3 id="sec-3-2">3.2. RAM メモリ上でのみ読み取られる情報（保存・送信なし）</h3>
+        <p>使用中に特定の機能を実行するため、Blackout は特定の OS シグナルを揮発性メモリ上でのみ参照し、機能またはオーバーレイが終了すると直ちに破棄します。</p>
+        <ul>
+          <li><strong>システム時刻およびバッテリー残量:</strong> ユーザーが <em>完全Blackout</em> のオーバーレイで任意機能の <em>時計とバッテリー</em> を有効にした場合にのみ、端末内で参照します。</li>
+          <li><strong>端末のオーディオモード（<code>AudioManager</code>）:</strong> <em>完全Blackout</em> の実行中または遅延開始カウントダウン中に、着信電話の呼び出し音が鳴り始めた場合（<code>MODE_RINGTONE</code>）にオーバーレイを自動解除する目的でのみ監視します。電話番号、発信者情報、通話履歴、通話音声には一切アクセスしません。</li>
+          <li><strong>物理センサー（近接センサーおよび加速度センサー）:</strong> 設定で <em>近接センサー（ポケット）</em> または <em>画面を伏せて消灯</em> を任意に有効にした場合のみ、端末の画面が点灯している間に限り端末内で読み取ります。センサーの履歴や計測値がファイルに記録されたり、インターネット経由で送信されたりすることはありません。</li>
+          <li><strong>再生中のメディアタイトル（任意による通知へのアクセス）:</strong> <em>完全Blackout</em> で <em>メディア操作</em> を有効にし、<code>MediaTitleListener</code> コンポーネントに対してユーザー自身の選択により通知へのアクセス権限を許可した場合、アプリは Android 標準の <code>MediaSessionManager</code> インターフェースを使用して、黒い画面上に再生中メディアセッションのタイトルをメモリ上のみで表示し、再生操作コマンド（前のトラック、再生または一時停止、次のトラック）を送信します。本コンポーネントは会話、アラート、進行中通知、サイレント通知などの通知カテゴリーを無視するようシステムフィルターを設定しており、<strong>通知の内容を読み取ったり、ストレージに保存したり、送信したりすることは一切ありません</strong>。</li>
+        </ul>
+      </section>
+      <section class="legal-section" id="sec-4" aria-labelledby="sec-4-title">
+        <h2 id="sec-4-title">4. インターネット経由で収集・送信されるデータ（不正防止および購入）</h2>
+        <p>Blackout は、Google Play の<strong>データセーフティ（Data Safety）</strong>の申告内容に基づき、明確に定義された以下の 2 つの場面においてのみインターネットを通じた外部通信を行います。</p>
+        <h3 id="sec-4-1">4.1. 7日間無料トライアルの制御および不正利用防止（Google Play Integrity API + Supabase）</h3>
+        <p>クレジットカードの登録を求めることなく Blackout Pro の 7日間無料トライアルパスを提供し、アプリデータの消去や再インストールによって新たな無料期間が無制限に生成されることを防ぐため、アプリはクラウド検証サービスを利用します。</p>
+        <ul>
+          <li><strong>送信が行われるタイミング:</strong> Blackout Pro の買い切り版をまだ購入していないユーザーが 7日間無料トライアルの有効化をタップしたとき（<code>claim</code>）、またはアプリ起動時に利用資格の確認と残り時間の復元をバックグラウンドで行うとき（<code>status</code>、試行間に最小間隔制限あり）に送信されます。すでに <strong>Pro買い切り版</strong> ライセンスを保有しているユーザーは、無料トライアルサーバーへの通信を発生させません。</li>
+          <li><strong>端末から送信されるデータ（常に HTTPS/TLS 暗号化で保護）:</strong>
+            <ul>
+              <li><strong>端末識別子の不可逆暗号ハッシュ:</strong> アプリは端末内で <code>ANDROID_ID</code> を読み取り、固定ドメインプレフィックスを付加して直ちに <strong>SHA-256</strong> 暗号ハッシュを計算します。<strong>元の <code>ANDROID_ID</code> が端末外に出ることは決してありません。</strong></li>
+              <li><strong>Google Play Integrity API トークン</strong>および使い捨てのランダム値（<em>nonce</em>）：アプリが Google Play からインストールされ、改ざんされていない端末上で実行されていることを確認するために使用されます。</li>
+              <li><strong>アプリの数値バージョンコード</strong>（<code>appVersionCode</code>）および操作種別（<code>claim</code> または <code>status</code>）</li>
+            </ul>
+          </li>
+          <li><strong>サーバーに保存されるデータ（Supabase 上の PostgreSQL）:</strong>
+            <ul>
+              <li>端末から送信されたハッシュに対し、サーバー側で秘密鍵（<em>pepper</em>）を用いた <strong>HMAC-SHA256</strong> により一方向でさらに派生させた識別子</li>
+              <li>無料トライアルの開始日時、有効期限日時および最終確認日時</li>
+              <li>有効化試行回数の数値カウンター（不正対策のみを目的とした純粋に技術的なテレメトリ）</li>
+              <li>Google Play から返却された整合性判定結果の技術的要約（個人データを含みません）およびアプリバージョンコード</li>
+            </ul>
+          </li>
+          <li><strong>一時的なネットワークメタデータ:</strong> HTTPS 接続の確立時、クラウド事業者（Supabase）のネットワークインフラは、応答のルーティングおよびトラフィック不正の防御に必要な IP アドレスおよび基本的な HTTP ヘッダーを一時的に処理します。これらのメタデータはアプリの記録テーブルには保存されません。</li>
+          <li><strong>排他的な利用目的:</strong> 不正利用の防止、セキュリティ確保、コンプライアンス遵守、1 端末あたり 1 回の無料トライアル制限の維持、および 7日間の有効期間中に再インストールされた場合の残り期間の公正な復元。<strong>これらのデータが広告、トラッキングまたは商業的プロファイリングに使用されることは一切ありません。</strong></li>
+        </ul>
+        <h3 id="sec-4-2">4.2. アプリ内課金および請求処理（Google Play Billing）</h3>
+        <p><strong>Blackout Pro</strong> の買い切り永久ライセンス（<code>blackout_pro_lifetime</code>）の任意購入、同一 Google アカウントに紐づけられた端末での購入復元、返金・チャージバック対応、および課金ライブラリに関する技術的診断は、<strong>Google Play（Google LLC）</strong>によって直接処理されます。</p>
+        <p>Google は、独自の利用規約およびプライバシーポリシーに基づき、決済および請求データの独立した管理者として機能します。Blackout はクレジットカード番号、公的個人識別番号、請求先住所または銀行口座情報を収集せず、これらにアクセスすることもありません。アプリが受け取るのは、権利付与状態および Google Play に対して購入の承認確認を行うために必要な技術的購入トークンのみです。</p>
+        <h3 id="sec-4-3">4.3. 処理されるデータの概要</h3>
+        <div class="table-wrap">
+          <table class="legal-table">
+            <thead>
+              <tr>
+                <th scope="col">カテゴリー</th>
+                <th scope="col">技術データ</th>
+                <th scope="col">処理場所</th>
+                <th scope="col">目的</th>
+                <th scope="col">第三者への共有</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="カテゴリー">端末由来の派生識別子</td>
+                <td data-label="技術データ"><code>ANDROID_ID</code> のローカル SHA-256 ハッシュをサーバー側で HMAC-SHA256 へ変換した値</td>
+                <td data-label="処理場所">端末およびサーバー（Supabase）</td>
+                <td data-label="目的">不正防止および 7日間無料トライアルの制御</td>
+                <td data-label="第三者への共有">マーケティング、広告、分析目的での第三者共有なし</td>
+              </tr>
+              <tr>
+                <td data-label="カテゴリー">整合性検証</td>
+                <td data-label="技術データ">Google Play Integrity API トークン、<em>nonce</em> およびアプリバージョンコード</td>
+                <td data-label="処理場所">端末、Google Play および Supabase</td>
+                <td data-label="目的">無料トライアル中のアプリおよび端末の整合性確認</td>
+                <td data-label="第三者への共有">整合性証明の目的でのみ Google LLC と検証</td>
+              </tr>
+              <tr>
+                <td data-label="カテゴリー">課金およびライセンス</td>
+                <td data-label="技術データ">技術的購入トークンおよび <code>blackout_pro_lifetime</code> 製品のステータス</td>
+                <td data-label="処理場所">端末および Google Play Billing</td>
+                <td data-label="目的">Blackout Pro 買い切りアクセスの付与および復元</td>
+                <td data-label="第三者への共有">Google LLC により処理</td>
+              </tr>
+              <tr>
+                <td data-label="カテゴリー">端末内の設定と状態</td>
+                <td data-label="技術データ">ユーザー設定（<code>blackout_prefs.xml</code>）</td>
+                <td data-label="処理場所">端末（ユーザーが有効にしている場合は Google 自動バックアップを含む）</td>
+                <td data-label="目的">セッション間で設定を保持</td>
+                <td data-label="第三者への共有">OmniQ による共有なし</td>
+              </tr>
+              <tr>
+                <td data-label="カテゴリー">メモリ上のシグナル</td>
+                <td data-label="技術データ">バッテリー、時刻、通話状態、センサー、メディアタイトル（任意）</td>
+                <td data-label="処理場所">端末の RAM メモリ上のみ</td>
+                <td data-label="目的">オーバーレイおよびトリガーの即時動作</td>
+                <td data-label="第三者への共有">保存・送信は一切なし</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="legal-section" id="sec-5" aria-labelledby="sec-5-title">
+        <h2 id="sec-5-title">5. Android システム権限</h2>
+        <p>Blackout は動作に厳格に必要な権限のみを要求します。ユーザーは <strong>Android の設定</strong>からいつでもこれらの権限を管理または取り消すことができます。</p>
+        <div class="table-wrap">
+          <table class="legal-table">
+            <thead>
+              <tr>
+                <th scope="col">権限</th>
+                <th scope="col">性質</th>
+                <th scope="col">Blackout における目的</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="権限"><code>SYSTEM_ALERT_WINDOW</code>（<em>他のアプリの上に重ねて表示</em>）</td>
+                <td data-label="性質">主要機能に必須</td>
+                <td data-label="Blackout における目的">他のアプリの上に黒いレイヤー（<em>完全Blackout</em>）、<em>ブルーライト軽減</em>、および <em>フローティングクイックトリガー</em> を表示します。</td>
+              </tr>
+              <tr>
+                <td data-label="権限"><code>FOREGROUND_SERVICE</code> および <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td>
+                <td data-label="性質">動作中サービスに必須</td>
+                <td data-label="Blackout における目的">オーバーレイを安定稼働させ、メディア一時停止タイマーを制御し、ユーザーが有効化したスマートトリガーを監視します。</td>
+              </tr>
+              <tr>
+                <td data-label="権限"><code>POST_NOTIFICATIONS</code>（Android 13 以降）</td>
+                <td data-label="性質">サービス通知のため要求</td>
+                <td data-label="Blackout における目的">オーバーレイを停止またはキャンセルするクイック操作を備えた、必須のフォアグラウンドサービス継続通知を表示します。</td>
+              </tr>
+              <tr>
+                <td data-label="権限"><code>INTERNET</code> および <code>ACCESS_NETWORK_STATE</code></td>
+                <td data-label="性質">オンライン機能に必須</td>
+                <td data-label="Blackout における目的">接続状況を確認し、Play Integrity および Supabase を通じて 7日間無料トライアルを検証するとともに、Google Play Billing と通信します。</td>
+              </tr>
+              <tr>
+                <td data-label="権限"><code>BIND_NOTIFICATION_LISTENER_SERVICE</code>（<em>通知へのアクセス</em>）</td>
+                <td data-label="性質"><strong>任意</strong></td>
+                <td data-label="Blackout における目的">画面上の事前説明後にユーザー自身の明示的な選択によってのみ有効化され、<em>メディア操作</em> を有効にした <em>完全Blackout</em> 中に再生中メディアセッションのタイトルをメモリ上で読み取るためだけに使用されます。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="legal-section" id="sec-6" aria-labelledby="sec-6-title">
+        <h2 id="sec-6-title">6. データの共有および第三者サービス事業者</h2>
+        <p>OmniQ は、いかなるユーザーデータも<strong>販売、貸与、または商業的に取引しません</strong>。</p>
+        <p>第 4 条に記載された必要最小限の技術データは、無料トライアルおよびアプリ内課金の運用に不可欠なインフラ事業者によってのみ処理されます。</p>
+        <ul>
+          <li><strong>Google LLC</strong> — <strong>Google Play Billing</strong> による購入処理、<strong>Google Play Integrity API</strong> による整合性検証、およびユーザーが端末で有効にしている場合の Android 自動バックアップを処理します。Google プライバシーポリシー: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
+          <li><strong>Supabase, Inc.</strong> — 7日間無料トライアルの不正防止制御のみに使用されるサーバー関数（<code>pro-trial</code>）および PostgreSQL データベースをホストします。Supabase プライバシーポリシー: <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">https://supabase.com/privacy</a></li>
+        </ul>
+        <p>これらの技術的用途を除き、法令上・規制上の義務または管轄当局による有効な裁判所命令がある場合を除いて、情報が開示されることはありません。</p>
+      </section>
+      <section class="legal-section" id="sec-7" aria-labelledby="sec-7-title">
+        <h2 id="sec-7-title">7. 処理の法的根拠（LGPD および GDPR）</h2>
+        <p>ブラジル一般データ保護法（LGPD）または GDPR が適用される場合、Blackout による限定的なデータ処理は以下の法的根拠に基づきます。</p>
+        <ul>
+          <li><strong>契約の履行またはデータ主体の要請に基づく契約締結前の措置</strong>（LGPD 第7条 V号、GDPR 第6条第1項(b)）：アプリ機能の提供、7日間無料トライアルパスの有効化または復元、および Blackout Pro 購入の検証</li>
+          <li><strong>正当な利益</strong>（LGPD 第7条 IX号、GDPR 第6条第1項(f)）：不正防止、セキュリティ確保および無料評価システムの技術的整合性の保護</li>
+          <li><strong>データ主体の同意</strong>（LGPD 第7条 I号、GDPR 第6条第1項(a)）：任意によるメディアタイトルへのアクセスやセンサーを用いたスマートトリガーなど、Android システムの特別権限の自発的有効化</li>
+          <li><strong>法的または規制上の義務の遵守</strong>（LGPD 第7条 II号、GDPR 第6条第1項(c)）：適用される法令、税法上の義務または管轄当局の命令への対応</li>
+        </ul>
+      </section>
+      <section class="legal-section" id="sec-8" aria-labelledby="sec-8-title">
+        <h2 id="sec-8-title">8. データの安全性および保護措置</h2>
+        <p>当社は、不正アクセス、紛失、改ざんまたは不当な開示からデータを保護するため、適切な技術的および組織的措置を講じています。</p>
+        <ul>
+          <li><strong>通信の暗号化:</strong> アプリ、Supabase、および Google サービス間のすべての通信は、専ら <strong>HTTPS/TLS</strong> 接続を使用します。</li>
+          <li><strong>二層構造の仮名化:</strong> 端末識別子は端末内で不可逆の SHA-256 ハッシュに変換され、さらにサーバー側で安全なサーバー環境内にのみ保管された秘密鍵（<em>pepper</em>）を用いた <strong>HMAC-SHA256</strong> により再変換されます。</li>
+          <li><strong>データベースの分離とアクセス制御:</strong> 無料トライアル制御テーブルは <em>Row Level Security (RLS)</em> を有効にして運用されており、パブリックロールおよび匿名ロールからのアクセスを全面的に禁止し、認可されたサーバー関数のみにアクセスを許可します。</li>
+          <li><strong>暗号検証およびリプレイ攻撃（<em>replay</em>）対策:</strong> すべての無料トライアル要求には、発行から 5 分以内の有効な Google Play Integrity API トークンが必要であり、一意の <em>nonce</em> および公式パッケージ <code>com.omniq.blackout</code> に暗号学的に紐づけられています。</li>
+        </ul>
+      </section>
+      <section class="legal-section" id="sec-9" aria-labelledby="sec-9-title">
+        <h2 id="sec-9-title">9. データの保持および削除</h2>
+        <ul>
+          <li><strong>ユーザーアカウントの不存在:</strong> Blackout には会員登録、ログイン、またはクラウド上のユーザープロフィールが存在しないため、アプリ内で維持または削除すべきユーザーアカウントはありません。</li>
+          <li><strong>ローカルデータ:</strong> 端末に保存された設定は、ユーザーが Android の設定からアプリデータを消去するか、Blackout をアンインストールするまで、端末内のみにローカル保存されます。Android 自動バックアップを利用している場合は、Google アカウントのバックアップ設定から直接バックアップを管理または削除できます。</li>
+          <li><strong>7日間無料トライアルの不正防止記録:</strong> 端末の HMAC ハッシュおよびトライアル有効期限メタデータは、無料トライアルの 1 回限り利用ルールを担保し再インストール時に残り時間を復元するために必要な期間のみデータベースに保持され、サービスが終了した場合または運用上の必要性がなくなった場合に削除されます。この記録は秘密鍵を用いた一方向暗号ハッシュ処理が施されており、氏名、メールアドレス、紐づけられたアカウントを一切含まないため、OmniQ はこの記録からユーザー個人を特定することはできません。詳細のご確認や適用法に基づく権利の行使をご希望の場合は、第 14 条に記載されたメールアドレスまでご連絡ください。</li>
+          <li><strong>購入記録:</strong> 取引履歴および決済領収書は、Google に適用される保持方針および税務上の義務に従い Google Play によって保持・管理されます。</li>
+        </ul>
+      </section>
+      <section class="legal-section" id="sec-10" aria-labelledby="sec-10-title">
+        <h2 id="sec-10-title">10. データの越境移転</h2>
+        <p><strong>Supabase, Inc.</strong> のクラウドインフラおよび <strong>Google LLC</strong> のサービスを実現するため、厳格に限定された技術データ（無料トライアル制御用の暗号ハッシュ、整合性および課金トークンなど）は、米国や欧州連合を含め、ユーザーのお住まいの国またはブラジル国外に所在するサーバーで処理される場合があります。その場合、各事業者は <strong>LGPD（第33条）</strong>、<strong>GDPR</strong> および関連する個人情報保護法制の要件に適合した契約上、技術上およびセキュリティ上の保護措置を講じます。</p>
+      </section>
+      <section class="legal-section" id="sec-11" aria-labelledby="sec-11-title">
+        <h2 id="sec-11-title">11. データ主体の権利</h2>
+        <p><strong>LGPD（第18条）</strong>、<strong>GDPR</strong>、日本の<strong>個人情報保護法（APPI）</strong>その他同等のデータ保護法制に基づき、ユーザーは以下の権利を有します。</p>
+        <ul>
+          <li>データ処理の有無の確認を求める権利</li>
+          <li>処理されるデータへのアクセス、訂正、または説明を求める権利</li>
+          <li>不必要、過剰、または法令に違反して処理されたデータの匿名化、処理停止、制限または消去を求める権利</li>
+          <li>技術データを処理する第三者事業者に関する情報を得る権利</li>
+          <li>Android の設定からいつでも同意を撤回し、アプリに付与した権限を無効化する権利</li>
+          <li>適用法令に違反して行われる処理に対して異議を申し立てる権利</li>
+          <li>日本の<strong>個人情報保護委員会（PPC）</strong>等、お住まいの国・法域のデータ保護監督機関、またはブラジルの<strong>国家データ保護機関（ANPD）</strong>に対して不服申立て・相談を行う権利</li>
+        </ul>
+        <p>お問い合わせ窓口に寄せられたご要請には、合理的な期間内に回答いたします。Blackout はユーザーアカウントを作成せず、OmniQ のサーバー上に直接個人を特定できるデータを保存していないため、ご要請内容によっては個人との紐づけが存在しないことの確認、または端末内にローカル保存されたデータの完全な削除手順のご案内をもって対応となる場合があります。</p>
+      </section>
+      <section class="legal-section" id="sec-12" aria-labelledby="sec-12-title">
+        <h2 id="sec-12-title">12. 子どものプライバシー</h2>
+        <p>Blackout は一般的なユーティリティアプリであり、<strong>13 歳未満の子ども</strong>（またはお住まいの国の適用法令で定められた同等の最低同意年齢未満の方）を対象としていません。当社は子どもから意図的に個人情報を収集することはありません。保護者の方が、お子様からサポート宛てにメールで個人情報が直接送信されたことにお気づきの場合は、当該メッセージを速やかに削除できるようお問い合わせください。</p>
+      </section>
+      <section class="legal-section" id="sec-13" aria-labelledby="sec-13-title">
+        <h2 id="sec-13-title">13. 本プライバシーポリシーの改定</h2>
+        <p>本プライバシーポリシーは、アプリの技術的改善、適用法令の改正、または Google Play ポリシーの更新を反映するために定期的に改定されることがあります。改定が行われた場合は、本ページ上部の<strong>最終更新日 / 発効日</strong>が更新されます。データの取り扱い方法に重要な変更が生じる場合は、アプリ内のお知らせまたはアップデートノートを通じて適切な通知を行います。</p>
+      </section>
+      <section class="legal-section" id="sec-14" aria-labelledby="sec-14-title">
+        <h2 id="sec-14-title">14. お問い合わせ窓口およびプライバシー責任者</h2>
+        <p><strong>Blackout</strong>（<code>com.omniq.blackout</code>）におけるプライバシーまたはデータ処理に関するご質問、ご要望、ご懸念がある場合は、開発者兼データ管理者までお問い合わせください。</p>
+        <ul>
+          <li><strong>開発者 / データ管理者:</strong> OmniQ</li>
+          <li><strong>プライバシーおよびサポートに関するメール窓口:</strong> <a href="mailto:omniq.str@gmail.com">omniq.str@gmail.com</a></li>
+        </ul>
+        <p>本アプリおよび Blackout Pro プランの一般的な利用条件については、<a class="doc-link" href="terms.html"><strong>利用規約</strong></a>もあわせてご確認ください。</p>
+      </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <span>© 2026 <strong>OmniQ</strong> · Blackout (<code>com.omniq.blackout</code>)</span>
+        <div class="footer-links">
+          <a href="../index.html">法的情報</a>
+          <a href="privacy.html">プライバシーポリシー</a>
+          <a href="terms.html">利用規約</a>
+          <a href="mailto:omniq.str@gmail.com">サポート: omniq.str@gmail.com</a>
+          <a href="../assets/fonts/OFL-Cinzel.txt">Cinzel フォント（SIL OFL 1.1 ライセンス）</a>
+        </div>
+      </div>
+      <div class="footer-langs" aria-label="対応言語一覧">
+        <span>言語:</span>
+        <a href="../pt-br/privacy.html">Português (Brasil)</a> <a href="../pt-pt/privacy.html">Português (Portugal)</a> <a href="../en/privacy.html">English</a> <a href="../es/privacy.html">Español</a> <a href="../fr/privacy.html">Français</a> <a href="../de/privacy.html">Deutsch</a> <a href="../it/privacy.html">Italiano</a> <a href="../ko/privacy.html">한국어</a> <a href="../ja/privacy.html" aria-current="true">日本語</a>
+      </div>
+    </div>
+  </footer>
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="先頭へ戻る" title="先頭へ戻る">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+  <script src="../assets/js/legal.js" defer></script>
+</body>
+</html>
