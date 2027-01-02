@@ -87,7 +87,7 @@
           <div class="meta-item"><dt>Android-Paket</dt><dd><code>com.omniq.blackout</code></dd></div>
           <div class="meta-item"><dt>Entwickler</dt><dd>OmniQ</dd></div>
           <div class="meta-item"><dt>Kontakt / Support</dt><dd><a href="mailto:omniq.str@gmail.com">omniq.str@gmail.com</a></dd></div>
-          <div class="meta-item"><dt>Letzte Aktualisierung / Gültig ab</dt><dd>10. Dezember 2026</dd></div>
+          <div class="meta-item"><dt>Letzte Aktualisierung / Gültig ab</dt><dd>2. Januar 2027</dd></div>
           </dl>
           <details class="toc-mobile">
             <summary>Inhaltsverzeichnis</summary>
@@ -124,7 +124,7 @@
         <h2 id="sec-2-title">2. Daten, die wir NICHT erheben</h2>
         <p>Blackout <strong>fordert keine der folgenden Daten an, greift nicht darauf zu und erhebt sie nicht</strong>:</p>
         <ul>
-          <li>Registrierungs- oder direkte Identifikationsdaten (Name, Steuer- oder Ausweisnummern, Anschrift, Telefonnummer, E-Mail-Adresse oder Passwörter);</li>
+          <li>Registrierungs- oder direkte Identifikationsdaten (Name, Steuer- oder Ausweisnummern, Anschrift, Telefonnummer oder Passwörter). Eine E-Mail-Adresse wird nur dann übermittelt, wenn Sie diese freiwillig im optionalen Feld des Formulars <em>Kontakt</em> eingeben (Abschnitt 4.3);</li>
           <li>Visuelle Bildschirminhalte (Screenshots, Videoaufzeichnungen oder Texte anderer Apps);</li>
           <li>Inhalte von Nachrichten oder Benachrichtigungen anderer Apps;</li>
           <li>Finanzdaten, Kreditkartennummern, Bankverbindungen oder Steuerunterlagen;</li>
@@ -139,7 +139,7 @@
         <h3 id="sec-3-1">3.1. Lokal gespeicherte Einstellungen</h3>
         <p>Ihre Konfigurationsentscheidungen werden lokal in der privaten Einstellungsdatei der App (<code>blackout_prefs.xml</code>) gespeichert, einschließlich:</p>
         <ul>
-          <li>Gewählter Overlay-Modus (<em>Reines Blackout</em> oder <em>Blaulichtfilter</em>) und Aufweckgeste;</li>
+          <li>Gewählter Overlay-Modus (<em>Blackout</em> oder <em>Blaulichtfilter</em>) und Aufweckgeste;</li>
           <li>Intensität der Abdunklung und der Blaulichtreduzierung;</li>
           <li>Konfiguration und lokaler Stand des Medien-Pausen-Timers sowie Dauer für den Verzögerten Start;</li>
           <li>Visuelles Lampen-Design und Option für das Klickgeräusch;</li>
@@ -150,15 +150,15 @@
         <h3 id="sec-3-2">3.2. Nur im Arbeitsspeicher (RAM) gelesene Informationen (Ohne Speicherung und Übertragung)</h3>
         <p>Zur Ausführung bestimmter Funktionen während der aktiven Nutzung fragt Blackout bestimmte Betriebssystemsignale ausschließlich im flüchtigen Arbeitsspeicher ab und verwirft sie, sobald die Funktion oder das Overlay beendet wird:</p>
         <ul>
-          <li><strong>Systemzeit und Akkustand:</strong> Werden nur dann lokal abgefragt, wenn Sie das optionale Element <em>Uhrzeit und Akku</em> im Overlay von <em>Reines Blackout</em> aktivieren;</li>
-          <li><strong>Audiomodus des Geräts (<code>AudioManager</code>):</strong> Wird während eines aktiven <em>Reines Blackout</em> oder während des Countdowns für den verzögerten Start ausschließlich überwacht, um das Overlay automatisch zu schließen, sobald ein eingehender Telefonanruf klingelt (<code>MODE_RINGTONE</code>). Die App greift weder auf Telefonnummern, Anruferidentität, Anrufliste noch auf Anrufaudio zu;</li>
+          <li><strong>Systemzeit und Akkustand:</strong> Werden nur dann lokal abgefragt, wenn Sie das optionale Element <em>Uhrzeit und Akku</em> im Overlay von <em>Blackout</em> aktivieren;</li>
+          <li><strong>Audiomodus des Geräts (<code>AudioManager</code>):</strong> Wird während eines aktiven <em>Blackout</em> oder während des Countdowns für den verzögerten Start ausschließlich überwacht, um das Overlay automatisch zu schließen, sobald ein eingehender Telefonanruf klingelt (<code>MODE_RINGTONE</code>). Die App greift weder auf Telefonnummern, Anruferidentität, Anrufliste noch auf Anrufaudio zu;</li>
           <li><strong>Physische Sensoren (Näherungssensor und Beschleunigungssensor):</strong> Werden nur lokal ausgelesen, wenn Sie in den Einstellungen optional den <em>Näherungssensor (Tasche)</em> oder <em>Mit Display nach unten drehen</em> aktivieren und ausschließlich solange das Display eingeschaltet ist. Es werden weder Sensorverläufe noch Messwerte in Dateien gespeichert oder über das Internet gesendet;</li>
-          <li><strong>Titel der laufenden Medienwiedergabe (optionaler Benachrichtigungszugriff):</strong> Wenn Sie in <em>Reines Blackout</em> die <em>Mediensteuerung</em> aktivieren und der Komponente <code>MediaTitleListener</code> freiwillig den Benachrichtigungszugriff gewähren, nutzt die App die Standard-Schnittstelle <code>MediaSessionManager</code> von Android lediglich, um den Titel der aktiven Mediensitzung im Arbeitsspeicher auf dem schwarzen Bildschirm anzuzeigen und Wiedergabebefehle (vorheriger Titel, Wiedergabe/Pause, nächster Titel) weiterzuleiten. Die Komponente richtet Systemfilter ein, um Benachrichtigungskategorien (Unterhaltungen, Alarme, laufende und stumme Benachrichtigungen) zu ignorieren, und <strong>liest, speichert auf dem Datenträger und überträgt niemals den Inhalt Ihrer Benachrichtigungen</strong>.</li>
+          <li><strong>Titel der laufenden Medienwiedergabe (optionaler Benachrichtigungszugriff):</strong> Wenn Sie in <em>Blackout</em> die <em>Mediensteuerung</em> aktivieren und der Komponente <code>MediaTitleListener</code> freiwillig den Benachrichtigungszugriff gewähren, nutzt die App die Standard-Schnittstelle <code>MediaSessionManager</code> von Android lediglich, um den Titel der aktiven Mediensitzung im Arbeitsspeicher auf dem schwarzen Bildschirm anzuzeigen und Wiedergabebefehle (vorheriger Titel, Wiedergabe/Pause, nächster Titel) weiterzuleiten. Die Komponente richtet Systemfilter ein, um Benachrichtigungskategorien (Unterhaltungen, Alarme, laufende und stumme Benachrichtigungen) zu ignorieren, und <strong>liest, speichert auf dem Datenträger und überträgt niemals den Inhalt Ihrer Benachrichtigungen</strong>.</li>
         </ul>
       </section>
       <section class="legal-section" id="sec-4" aria-labelledby="sec-4-title">
         <h2 id="sec-4-title">4. Über das Internet erhobene und übermittelte Daten (Betrugsprävention und Käufe)</h2>
-        <p>Blackout kommuniziert ausschließlich in zwei klar definierten Situationen über das Internet, entsprechend unserer Erklärung zur <strong>Datensicherheit (Data Safety)</strong> bei Google Play.</p>
+        <p>Blackout kommuniziert ausschließlich in drei klar definierten Situationen über das Internet, entsprechend unserer Erklärung zur <strong>Datensicherheit (Data Safety)</strong> bei Google Play.</p>
         <h3 id="sec-4-1">4.1. Steuerung und Betrugsprävention des kostenlosen 7-Tage-Tests (Google Play Integrity API + Supabase)</h3>
         <p>Um den kostenlosen 7-Tage-Testpass für Blackout Pro ohne Kreditkarte anzubieten und zu verhindern, dass durch das Löschen von App-Daten oder eine Neuinstallation unbegrenzt neue kostenlose Testzeiträume erzeugt werden, nutzt die App einen Cloud-Validierungsdienst:</p>
         <ul>
@@ -184,7 +184,22 @@
         <h3 id="sec-4-2">4.2. In-App-Käufe und Abrechnung (Google Play Billing)</h3>
         <p>Der optionale Erwerb der einmaligen dauerhaften Lizenz für <strong>Blackout Pro</strong> (<code>blackout_pro_lifetime</code>), die Wiederherstellung von Käufen auf Geräten mit demselben Google-Konto, die Abwicklung von Erstattungen oder Rückbuchungen sowie etwaige technische Diagnosen der Abrechnungsbibliothek werden direkt von <strong>Google Play (Google LLC)</strong> verarbeitet.</p>
         <p>Google handelt hierbei als eigenständiger Verantwortlicher für Zahlungs- und Abrechnungsdaten gemäß seinen eigenen Nutzungsbedingungen und Datenschutzbestimmungen. Blackout erhebt weder Kreditkartennummern, Steuer- oder Ausweisnummern, Rechnungsanschriften noch Bankverbindungen und hat keinen Zugriff darauf; die App erhält lediglich den Berechtigungsstatus und das technische Kauf-Token, das zur Bestätigung des Kaufs gegenüber Google Play erforderlich ist.</p>
-        <h3 id="sec-4-3">4.3. Übersicht der verarbeiteten Daten</h3>
+        <h3 id="sec-4-3">4.3. Formular „Kontakt“ (Supabase Edge Function + Resend + Google Play Integrity API)</h3>
+        <p>Damit Sie Fragen stellen, Vorschläge senden oder Fehler direkt über die App melden können, bietet Blackout in den Einstellungen das optionale Formular <strong>Kontakt</strong> an:</p>
+        <ul>
+          <li><strong>Wann eine Übermittlung stattfindet:</strong> Ausschließlich, wenn Sie einen Grund auswählen, eine Nachricht schreiben und im Dialog <em>Kontakt</em> auf <strong>Senden</strong> tippen.</li>
+          <li><strong>Vom Gerät gesendete Daten (stets über HTTPS/TLS-Verschlüsselung):</strong>
+            <ul>
+              <li>Gewählter Kontaktgrund (Frage, Vorschlag, Fehler melden oder Sonstiges) und Nachrichteninhalt (maximal 2.000 Zeichen);</li>
+              <li>E-Mail-Adresse für Antworten, <strong>nur sofern Sie diese freiwillig angeben</strong> (ausschließlich zur Beantwortung Ihrer Anfrage durch unser Team);</li>
+              <li>Auf dem Gerät eingestellte Systemsprache (zur leichteren Bearbeitung);</li>
+              <li>Unumkehrbarer kryptografischer Hash (<strong>SHA-256</strong>), lokal aus der <code>ANDROID_ID</code> abgeleitet, ein Token der <strong>Google Play Integrity API</strong>, ein einmaliger Zufallswert (<em>Nonce</em>) sowie der App-Versionscode (<code>appVersionCode</code>), ausschließlich zur Prüfung der Echtheit und zum Schutz vor Spam oder automatisiertem Missbrauch.</li>
+            </ul>
+          </li>
+          <li><strong>Serververarbeitung und Weiterleitung:</strong> Die Nachricht und die optionale E-Mail-Adresse werden <strong>nicht in den Anwendungs-Tabellen von PostgreSQL (Supabase) gespeichert</strong>. Sie werden während der Übertragung durch die Serverfunktion (<code>send-feedback</code>) verarbeitet und per <strong>Resend</strong> im Klartext an <code>support.blackoutapp@gmail.com</code> weitergeleitet. In PostgreSQL (<code>feedback_rate_limits</code>) speichern wir ausschließlich einen serverseitig abgeleiteten <strong>HMAC-SHA256</strong>-Hash (mit geheimem <em>Pepper</em>) und Zeitzähler zur Ratenbegrenzung (<em>Rate Limiting</em>).</li>
+          <li><strong>Ausschließlicher Zweck:</strong> Nutzersupport, Beantwortung von Anfragen (bei freiwillig angegebener E-Mail-Adresse), Auswertung von Vorschlägen und Behebung technischer Fehler. <strong>Diese Daten werden niemals für Werbung, Marketing oder Tracking verwendet.</strong></li>
+        </ul>
+        <h3 id="sec-4-4">4.4. Übersicht der verarbeiteten Daten</h3>
         <div class="table-wrap">
           <table class="legal-table">
             <thead>
@@ -232,6 +247,13 @@
                 <td data-label="Zweck">Sofortige Funktion des Overlays und der Auslöser</td>
                 <td data-label="Weitergabe an Dritte">Niemals gespeichert oder übertragen</td>
               </tr>
+              <tr>
+                <td data-label="Kategorie">Kontakt und Feedback (optional)</td>
+                <td data-label="Technisches Datum">Grund, Nachricht, Systemsprache, optionale E-Mail und HMAC-Hash zur Ratenbegrenzung</td>
+                <td data-label="Ort der Verarbeitung">Gerät, Google Play, Supabase und Resend</td>
+                <td data-label="Zweck">Nutzersupport, App-Verbesserung und Spamschutz</td>
+                <td data-label="Weitergabe an Dritte">Über Resend an <code>support.blackoutapp@gmail.com</code> weitergeleitet; kein Marketing</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -252,7 +274,7 @@
               <tr>
                 <td data-label="Berechtigung"><code>SYSTEM_ALERT_WINDOW</code> (<em>Über anderen Apps einblenden</em>)</td>
                 <td data-label="Charakter">Erforderlich für die Hauptfunktion</td>
-                <td data-label="Zweck in Blackout">Darstellung der schwarzen Ebene (<em>Reines Blackout</em>), des <em>Blaulichtfilters</em> und des <em>Schwebenden Schnellauslösers</em> über anderen Apps.</td>
+                <td data-label="Zweck in Blackout">Darstellung der schwarzen Ebene (<em>Blackout</em>), des <em>Blaulichtfilters</em> und des <em>Schwebenden Schnellauslösers</em> über anderen Apps.</td>
               </tr>
               <tr>
                 <td data-label="Berechtigung"><code>FOREGROUND_SERVICE</code> und <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td>
@@ -267,12 +289,12 @@
               <tr>
                 <td data-label="Berechtigung"><code>INTERNET</code> und <code>ACCESS_NETWORK_STATE</code></td>
                 <td data-label="Charakter">Erforderlich für Online-Funktionen</td>
-                <td data-label="Zweck in Blackout">Prüfung der Internetverbindung und Validierung des kostenlosen 7-Tage-Tests über Play Integrity und Supabase sowie Kommunikation mit Google Play Billing.</td>
+                <td data-label="Zweck in Blackout">Prüfung der Internetverbindung, Validierung des kostenlosen 7-Tage-Tests und freiwilliger Versand von Nachrichten über das Formular <em>Kontakt</em> via Play Integrity, Supabase und Resend sowie Kommunikation mit Google Play Billing.</td>
               </tr>
               <tr>
                 <td data-label="Berechtigung"><code>BIND_NOTIFICATION_LISTENER_SERVICE</code> (<em>Benachrichtigungszugriff</em>)</td>
                 <td data-label="Charakter"><strong>Optional</strong></td>
-                <td data-label="Zweck in Blackout">Wird nur nach ausdrücklicher Entscheidung des Nutzers und vorherigem Bildschirmhinweis aktiviert, um im <em>Reines Blackout</em> mit <em>Mediensteuerung</em> den Titel der aktiven Mediensitzung im Arbeitsspeicher auszulesen.</td>
+                <td data-label="Zweck in Blackout">Wird nur nach ausdrücklicher Entscheidung des Nutzers und vorherigem Bildschirmhinweis aktiviert, um im <em>Blackout</em> mit <em>Mediensteuerung</em> den Titel der aktiven Mediensitzung im Arbeitsspeicher auszulesen.</td>
               </tr>
             </tbody>
           </table>
@@ -284,7 +306,8 @@
         <p>Die in Abschnitt 4 beschriebenen zwingend erforderlichen technischen Daten werden ausschließlich durch Infrastrukturbetreiber verarbeitet, die für den Betrieb des kostenlosen Tests und der Abrechnung unerlässlich sind:</p>
         <ul>
           <li><strong>Google LLC</strong> — Abwicklung von Käufen über <strong>Google Play Billing</strong>, Integritätsprüfung über die <strong>Google Play Integrity API</strong> sowie, sofern vom Nutzer auf dem Gerät aktiviert, automatische Android-Sicherung. Datenschutzerklärung von Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
-          <li><strong>Supabase, Inc.</strong> — Hosting der Serverfunktion (<code>pro-trial</code>) und der PostgreSQL-Datenbank, die ausschließlich zur Missbrauchsprävention beim kostenlosen 7-Tage-Test eingesetzt werden. Datenschutzerklärung von Supabase: <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">https://supabase.com/privacy</a></li>
+          <li><strong>Supabase, Inc.</strong> — Hosting der Serverfunktionen (<code>pro-trial</code> und <code>send-feedback</code>) sowie der PostgreSQL-Datenbank, die ausschließlich zur Missbrauchsprävention beim kostenlosen 7-Tage-Test sowie zur Ratenbegrenzung und sicheren Weiterleitung des Formulars <em>Kontakt</em> eingesetzt werden. Datenschutzerklärung von Supabase: <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">https://supabase.com/privacy</a></li>
+          <li><strong>Resend (Plus Five Five, Inc.)</strong> — Transaktions-E-Mail-Dienstleister, der ausschließlich zur Weiterleitung freiwillig über das Formular <em>Kontakt</em> gesendeter Nachrichten an <code>support.blackoutapp@gmail.com</code> genutzt wird. Datenschutzerklärung von Resend: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://resend.com/legal/privacy-policy</a></li>
         </ul>
         <p>Außerhalb dieser technischen Anwendungsfälle dürfen Informationen nur dann offengelegt werden, wenn eine gesetzliche oder behördliche Verpflichtung oder eine rechtskräftige gerichtliche Anordnung einer zuständigen Behörde vorliegt.</p>
       </section>
@@ -294,7 +317,7 @@
         <ul>
           <li><strong>Vertragserfüllung oder Durchführung vorvertraglicher Maßnahmen auf Anfrage der betroffenen Person</strong> (Art. 6 Abs. 1 lit. b DSGVO; Art. 7 V LGPD): Bereitstellung der App-Funktionen, Aktivierung oder Wiederherstellung des kostenlosen 7-Tage-Testpasses sowie Validierung des Kaufs von Blackout Pro;</li>
           <li><strong>Berechtigtes Interesse</strong> (Art. 6 Abs. 1 lit. f DSGVO; Art. 7 IX LGPD): Betrugsprävention, Sicherheit und Schutz der technischen Integrität des kostenlosen Testsystems;</li>
-          <li><strong>Einwilligung der betroffenen Person</strong> (Art. 6 Abs. 1 lit. a DSGVO; Art. 7 I LGPD): Freiwillige Aktivierung spezieller Android-Berechtigungen, wie des optionalen Zugriffs auf den Medientitel und der sensorbasierten intelligenten Auslöser;</li>
+          <li><strong>Einwilligung der betroffenen Person</strong> (Art. 6 Abs. 1 lit. a DSGVO; Art. 7 I LGPD): Freiwillige Aktivierung spezieller Android-Berechtigungen, wie des optionalen Zugriffs auf den Medientitel und der sensorbasierten intelligenten Auslöser, sowie freiwilliges Absenden von Nachrichten und optionaler E-Mail-Adresse über das Formular <em>Kontakt</em>;</li>
           <li><strong>Erfüllung einer rechtlichen Verpflichtung</strong> (Art. 6 Abs. 1 lit. c DSGVO; Art. 7 II LGPD): Erfüllung etwaiger gesetzlicher, steuerlicher oder behördlicher Anforderungen zuständiger Stellen.</li>
         </ul>
       </section>
@@ -304,8 +327,8 @@
         <ul>
           <li><strong>Verschlüsselung bei der Übertragung:</strong> Jegliche Kommunikation zwischen der App, Supabase und Google-Diensten erfolgt ausschließlich über <strong>HTTPS/TLS</strong>-Verbindungen;</li>
           <li><strong>Zweistufige Pseudonymisierung:</strong> Die Gerätekennung wird lokal in einen unumkehrbaren SHA-256-Hash umgewandelt und serverseitig erneut mittels <strong>HMAC-SHA256</strong> mit einem geheimen Schlüssel (<em>Pepper</em>) verarbeitet, der ausschließlich in der sicheren Serverumgebung gespeichert ist;</li>
-          <li><strong>Datenbankisolation und Zugriffskontrolle:</strong> Die Tabelle zur Steuerung des kostenlosen Tests arbeitet mit aktiviertem <em>Row Level Security (RLS)</em> bei vollständigem Entzug der Zugriffsrechte für öffentliche oder anonyme Rollen und gestattet ausschließlich der autorisierten Serverfunktion den Zugriff;</li>
-          <li><strong>Kryptografische Validierung und Schutz vor Wiederholungsangriffen (<em>Replay</em>):</strong> Jede Anfrage zum kostenlosen Test erfordert ein gültiges, maximal 5 Minuten altes Token der Google Play Integrity API, das kryptografisch an einen eindeutigen <em>Nonce</em> und das offizielle Paket <code>com.omniq.blackout</code> gebunden ist.</li>
+          <li><strong>Datenbankisolation und Zugriffskontrolle:</strong> Sowohl die Tabelle zur Steuerung des kostenlosen Tests als auch die Tabelle zur Ratenbegrenzung des Formulars <em>Kontakt</em> arbeiten mit aktiviertem <em>Row Level Security (RLS)</em> bei vollständigem Entzug der Zugriffsrechte für öffentliche oder anonyme Rollen und gestatten ausschließlich autorisierten Serverfunktionen den Zugriff;</li>
+          <li><strong>Kryptografische Validierung und Schutz vor Wiederholungsangriffen (<em>Replay</em>):</strong> Jede Anfrage zum kostenlosen Test und zum Formular <em>Kontakt</em> erfordert ein gültiges, maximal 5 Minuten altes Token der Google Play Integrity API, das kryptografisch an einen eindeutigen <em>Nonce</em>, das offizielle Paket <code>com.omniq.blackout</code> und (beim Kontaktformular) an den SHA-256-Prüfwert des Inhalts gebunden ist. E-Mails werden im Klartext mit strenger Header-Prüfung und gerätebezogener Ratenbegrenzung versendet.</li>
         </ul>
       </section>
       <section class="legal-section" id="sec-9" aria-labelledby="sec-9-title">
@@ -314,12 +337,13 @@
           <li><strong>Keine Nutzerkonten:</strong> Blackout bietet keine Registrierung, Anmeldung oder Cloud-Nutzerprofile; folglich besteht innerhalb der App kein Nutzerkonto, das gepflegt oder gekündigt werden müsste.</li>
           <li><strong>Lokale Daten:</strong> Die auf dem Gerät gespeicherten Einstellungen verbleiben ausschließlich lokal, bis Sie die App-Daten in den Android-Einstellungen löschen oder Blackout deinstallieren. Sofern Sie die automatische Android-Sicherung verwenden, können Sie Sicherungen direkt in den Backup-Einstellungen Ihres Google-Kontos verwalten oder löschen.</li>
           <li><strong>Anti-Betrugs-Eintrag des kostenlosen 7-Tage-Tests:</strong> Der HMAC-Hash des Geräts und die Laufzeit-Metadaten des Tests werden in der Datenbank nur so lange aufbewahrt, wie dies zur Durchsetzung der Einmaligkeitsregel des Testzeitraums und zur Wiederherstellung der Restlaufzeit bei Neuinstallation erforderlich ist; bei Einstellung des Dienstes oder Wegfall der betrieblichen Notwendigkeit werden sie gelöscht. Da dieser Eintrag einer einseitigen kryptografischen Hash-Berechnung mit geheimem Schlüssel unterliegt und weder Name, E-Mail-Adresse noch ein verknüpftes Konto enthält, kann OmniQ Sie anhand dieses Eintrags nicht persönlich identifizieren. Wenn Sie Auskunft wünschen oder gesetzliche Rechte ausüben möchten, wenden Sie sich bitte an die in Abschnitt 14 angegebene E-Mail-Adresse.</li>
+          <li><strong>Nachrichten über das Formular <em>Kontakt</em>:</strong> Nachrichten und eine optionale E-Mail-Adresse werden nicht in Supabase-Anwendungstabellen gespeichert und im Support-Postfach (<code>support.blackoutapp@gmail.com</code>) nur so lange aufbewahrt, wie es für Support und technische Bearbeitung erforderlich ist; auf berechtigte Anfrage über Abschnitt 14 werden sie gelöscht. Technische Ratenbegrenzungsdaten (<code>feedback_rate_limits</code>) enthalten nur den HMAC-Hash und Zeitstempel.</li>
           <li><strong>Kaufbelege:</strong> Transaktionsverläufe und Zahlungsbelege werden von Google Play gemäß den für Google geltenden Aufbewahrungsfristen und steuerlichen Verpflichtungen gespeichert und verwaltet.</li>
         </ul>
       </section>
       <section class="legal-section" id="sec-10" aria-labelledby="sec-10-title">
         <h2 id="sec-10-title">10. Internationale Datenübermittlung</h2>
-        <p>Zur Bereitstellung der Cloud-Infrastruktur von <strong>Supabase, Inc.</strong> und der Dienste von <strong>Google LLC</strong> können streng begrenzte technische Daten (wie der kryptografische Hash zur Steuerung des kostenlosen Tests sowie Integritäts- und Abrechnungstokens) auf Servern außerhalb Ihres Wohnsitzlandes oder außerhalb Brasiliens, insbesondere in den Vereinigten Staaten oder in der Europäischen Union, verarbeitet werden. In diesen Fällen ergreifen die Anbieter vertragliche, technische und Sicherheitsmaßnahmen, die den Anforderungen der <strong>DSGVO</strong> und des <strong>LGPD (Art. 33)</strong> entsprechen.</p>
+        <p>Zur Bereitstellung der Cloud-Infrastruktur von <strong>Supabase, Inc.</strong>, <strong>Resend (Plus Five Five, Inc.)</strong> und der Dienste von <strong>Google LLC</strong> können streng begrenzte technische Daten (wie kryptografische Anti-Missbrauchs-Hashes, Integritäts- und Abrechnungstokens sowie freiwillig über das Formular <em>Kontakt</em> gesendete Nachrichten) auf Servern außerhalb Ihres Wohnsitzlandes oder außerhalb Brasiliens, insbesondere in den Vereinigten Staaten oder in der Europäischen Union, verarbeitet werden. In diesen Fällen ergreifen die Anbieter vertragliche, technische und Sicherheitsmaßnahmen, die den Anforderungen der <strong>DSGVO</strong> und des <strong>LGPD (Art. 33)</strong> entsprechen.</p>
       </section>
       <section class="legal-section" id="sec-11" aria-labelledby="sec-11-title">
         <h2 id="sec-11-title">11. Rechte der betroffenen Personen</h2>
@@ -349,6 +373,7 @@
         <ul>
           <li><strong>Entwickler / Verantwortlicher:</strong> OmniQ</li>
           <li><strong>E-Mail für Datenschutzanfragen und Support:</strong> <a href="mailto:omniq.str@gmail.com">omniq.str@gmail.com</a></li>
+          <li><strong>Postfach des In-App-Formulars <em>Kontakt</em>:</strong> <a href="mailto:support.blackoutapp@gmail.com">support.blackoutapp@gmail.com</a></li>
         </ul>
         <p>Die allgemeinen Bedingungen für die Nutzung der App und des Tarifs Blackout Pro entnehmen Sie bitte auch unseren <a class="doc-link" href="terms.html"><strong>Nutzungsbedingungen</strong></a>.</p>
       </section>

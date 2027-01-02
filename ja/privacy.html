@@ -87,7 +87,7 @@
           <div class="meta-item"><dt>Android パッケージ</dt><dd><code>com.omniq.blackout</code></dd></div>
           <div class="meta-item"><dt>開発者</dt><dd>OmniQ</dd></div>
           <div class="meta-item"><dt>お問い合わせ / サポート</dt><dd><a href="mailto:omniq.str@gmail.com">omniq.str@gmail.com</a></dd></div>
-          <div class="meta-item"><dt>最終更新日 / 発効日</dt><dd>2026年12月10日</dd></div>
+          <div class="meta-item"><dt>最終更新日 / 発効日</dt><dd>2027年1月2日</dd></div>
           </dl>
           <details class="toc-mobile">
             <summary>この文書の目次</summary>
@@ -124,7 +124,7 @@
         <h2 id="sec-2-title">2. 収集しないデータ</h2>
         <p>Blackout は、以下のいかなるデータも<strong>要求せず、アクセスせず、収集しません</strong>。</p>
         <ul>
-          <li>登録情報または直接的な個人識別情報（氏名、マイナンバー等の公的個人識別番号、住所、電話番号、メールアドレス、パスワード）</li>
+          <li>登録情報または直接的な個人識別情報（氏名、マイナンバー等の公的個人識別番号、住所、電話番号、パスワード）。メールアドレスは、<em>お問い合わせ</em>フォームの任意項目にユーザーご自身が入力された場合に限り送信されます（第 4.3 項）。</li>
           <li>画面の視覚的コンテンツ（スクリーンショット、画面録画、他のアプリが表示するテキスト）</li>
           <li>他のアプリのメッセージや通知の内容</li>
           <li>決済情報、クレジットカード番号、銀行口座情報、税務書類</li>
@@ -139,7 +139,7 @@
         <h3 id="sec-3-1">3.1. 端末内にローカル保存される設定</h3>
         <p>ユーザーの設定内容は、アプリ専用のプライベート設定ファイル（<code>blackout_prefs.xml</code>）に端末内保存されます。これには以下が含まれます。</p>
         <ul>
-          <li>選択したオーバーレイモード（<em>完全Blackout</em> または <em>ブルーライト軽減</em>）および点灯ジェスチャー</li>
+          <li>選択したオーバーレイモード（<em>Blackout</em> または <em>ブルーライトフィルター</em>）および点灯ジェスチャー</li>
           <li>減光レベルおよびブルーライト軽減の強度</li>
           <li>メディア一時停止タイマーの設定とローカル残余状態、および遅延開始カウントダウンの時間</li>
           <li>ランプのビジュアルテーマおよびクリック音のオプション</li>
@@ -150,15 +150,15 @@
         <h3 id="sec-3-2">3.2. RAM メモリ上でのみ読み取られる情報（保存・送信なし）</h3>
         <p>使用中に特定の機能を実行するため、Blackout は特定の OS シグナルを揮発性メモリ上でのみ参照し、機能またはオーバーレイが終了すると直ちに破棄します。</p>
         <ul>
-          <li><strong>システム時刻およびバッテリー残量:</strong> ユーザーが <em>完全Blackout</em> のオーバーレイで任意機能の <em>時計とバッテリー</em> を有効にした場合にのみ、端末内で参照します。</li>
-          <li><strong>端末のオーディオモード（<code>AudioManager</code>）:</strong> <em>完全Blackout</em> の実行中または遅延開始カウントダウン中に、着信電話の呼び出し音が鳴り始めた場合（<code>MODE_RINGTONE</code>）にオーバーレイを自動解除する目的でのみ監視します。電話番号、発信者情報、通話履歴、通話音声には一切アクセスしません。</li>
+          <li><strong>システム時刻およびバッテリー残量:</strong> ユーザーが <em>Blackout</em> のオーバーレイで任意機能の <em>時計とバッテリー</em> を有効にした場合にのみ、端末内で参照します。</li>
+          <li><strong>端末のオーディオモード（<code>AudioManager</code>）:</strong> <em>Blackout</em> の実行中または遅延開始カウントダウン中に、着信電話の呼び出し音が鳴り始めた場合（<code>MODE_RINGTONE</code>）にオーバーレイを自動解除する目的でのみ監視します。電話番号、発信者情報、通話履歴、通話音声には一切アクセスしません。</li>
           <li><strong>物理センサー（近接センサーおよび加速度センサー）:</strong> 設定で <em>近接センサー（ポケット）</em> または <em>画面を伏せて消灯</em> を任意に有効にした場合のみ、端末の画面が点灯している間に限り端末内で読み取ります。センサーの履歴や計測値がファイルに記録されたり、インターネット経由で送信されたりすることはありません。</li>
-          <li><strong>再生中のメディアタイトル（任意による通知へのアクセス）:</strong> <em>完全Blackout</em> で <em>メディア操作</em> を有効にし、<code>MediaTitleListener</code> コンポーネントに対してユーザー自身の選択により通知へのアクセス権限を許可した場合、アプリは Android 標準の <code>MediaSessionManager</code> インターフェースを使用して、黒い画面上に再生中メディアセッションのタイトルをメモリ上のみで表示し、再生操作コマンド（前のトラック、再生または一時停止、次のトラック）を送信します。本コンポーネントは会話、アラート、進行中通知、サイレント通知などの通知カテゴリーを無視するようシステムフィルターを設定しており、<strong>通知の内容を読み取ったり、ストレージに保存したり、送信したりすることは一切ありません</strong>。</li>
+          <li><strong>再生中のメディアタイトル（任意による通知へのアクセス）:</strong> <em>Blackout</em> で <em>メディア操作</em> を有効にし、<code>MediaTitleListener</code> コンポーネントに対してユーザー自身の選択により通知へのアクセス権限を許可した場合、アプリは Android 標準の <code>MediaSessionManager</code> インターフェースを使用して、黒い画面上に再生中メディアセッションのタイトルをメモリ上のみで表示し、再生操作コマンド（前のトラック、再生または一時停止、次のトラック）を送信します。本コンポーネントは会話、アラート、進行中通知、サイレント通知などの通知カテゴリーを無視するようシステムフィルターを設定しており、<strong>通知の内容を読み取ったり、ストレージに保存したり、送信したりすることは一切ありません</strong>。</li>
         </ul>
       </section>
       <section class="legal-section" id="sec-4" aria-labelledby="sec-4-title">
         <h2 id="sec-4-title">4. インターネット経由で収集・送信されるデータ（不正防止および購入）</h2>
-        <p>Blackout は、Google Play の<strong>データセーフティ（Data Safety）</strong>の申告内容に基づき、明確に定義された以下の 2 つの場面においてのみインターネットを通じた外部通信を行います。</p>
+        <p>Blackout は、Google Play の<strong>データセーフティ（Data Safety）</strong>の申告内容に基づき、明確に定義された以下の 3 つの場面においてのみインターネットを通じた外部通信を行います。</p>
         <h3 id="sec-4-1">4.1. 7日間無料トライアルの制御および不正利用防止（Google Play Integrity API + Supabase）</h3>
         <p>クレジットカードの登録を求めることなく Blackout Pro の 7日間無料トライアルパスを提供し、アプリデータの消去や再インストールによって新たな無料期間が無制限に生成されることを防ぐため、アプリはクラウド検証サービスを利用します。</p>
         <ul>
@@ -184,7 +184,22 @@
         <h3 id="sec-4-2">4.2. アプリ内課金および請求処理（Google Play Billing）</h3>
         <p><strong>Blackout Pro</strong> の買い切り永久ライセンス（<code>blackout_pro_lifetime</code>）の任意購入、同一 Google アカウントに紐づけられた端末での購入復元、返金・チャージバック対応、および課金ライブラリに関する技術的診断は、<strong>Google Play（Google LLC）</strong>によって直接処理されます。</p>
         <p>Google は、独自の利用規約およびプライバシーポリシーに基づき、決済および請求データの独立した管理者として機能します。Blackout はクレジットカード番号、公的個人識別番号、請求先住所または銀行口座情報を収集せず、これらにアクセスすることもありません。アプリが受け取るのは、権利付与状態および Google Play に対して購入の承認確認を行うために必要な技術的購入トークンのみです。</p>
-        <h3 id="sec-4-3">4.3. 処理されるデータの概要</h3>
+        <h3 id="sec-4-3">4.3. 「お問い合わせ」フォーム（Supabase Edge Function + Resend + Google Play Integrity API）</h3>
+        <p>アプリ内からご質問、ご提案、不具合報告を行えるよう、Blackout の設定画面には任意の<strong>お問い合わせ</strong>フォームがあります。</p>
+        <ul>
+          <li><strong>送信が行われるタイミング:</strong> <em>お問い合わせ</em>ダイアログで内容を選択し、メッセージを入力して<strong>送信</strong>をタップした場合に限り送信されます。</li>
+          <li><strong>端末から送信されるデータ（常に HTTPS/TLS 暗号化で保護）:</strong>
+            <ul>
+              <li>選択した内容（質問、ご提案、不具合の報告、その他）およびメッセージ本文（最大 2,000 文字）</li>
+              <li>返信先メールアドレス（<strong>任意でご入力いただいた場合のみ</strong>。チームからの返信目的でのみ使用）</li>
+              <li>端末に設定されたシステム言語タグ（適切なサポート対応のため）</li>
+              <li><code>ANDROID_ID</code> から端末内で生成した不可逆の暗号ハッシュ（<strong>SHA-256</strong>）、<strong>Google Play Integrity API</strong> トークン、使い捨てのランダム値（<em>nonce</em>）、アプリバージョンコード（<code>appVersionCode</code>）。スパムや自動化された不正送信を防止するためのみに使用されます。</li>
+            </ul>
+          </li>
+          <li><strong>サーバーでの処理と転送:</strong> メッセージおよび任意のメールアドレスは Supabase の PostgreSQL アプリケーションテーブルには<strong>保存されません</strong>。サーバー関数（<code>send-feedback</code>）を通じて一時的に処理され、<strong>Resend</strong> 経由でプレーンテキスト形式のまま <code>support.blackoutapp@gmail.com</code> へ転送されます。PostgreSQL（<code>feedback_rate_limits</code>）には、秘密鍵（<em>pepper</em>）で派生させた <strong>HMAC-SHA256</strong> ハッシュと送信回数制限（レート制限）の時刻・件数のみを保管します。</li>
+          <li><strong>排他的な利用目的:</strong> ユーザーサポート、ご要望への返信（任意メール入力時）、ご提案の検討、および技術的不具合の修正。<strong>これらのデータが広告、マーケティング、トラッキングに使用されることは一切ありません。</strong></li>
+        </ul>
+        <h3 id="sec-4-4">4.4. 処理されるデータの概要</h3>
         <div class="table-wrap">
           <table class="legal-table">
             <thead>
@@ -232,6 +247,13 @@
                 <td data-label="目的">オーバーレイおよびトリガーの即時動作</td>
                 <td data-label="第三者への共有">保存・送信は一切なし</td>
               </tr>
+              <tr>
+                <td data-label="カテゴリー">お問い合わせ・フィードバック（任意）</td>
+                <td data-label="技術データ">内容、メッセージ、システム言語、任意メールアドレス、レート制限用 HMAC ハッシュ</td>
+                <td data-label="処理場所">端末、Google Play、Supabase、Resend</td>
+                <td data-label="目的">ユーザーサポート、改善検討、スパム防止</td>
+                <td data-label="第三者への共有">Resend 経由で <code>support.blackoutapp@gmail.com</code> へ転送（マーケティング利用なし）</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -252,7 +274,7 @@
               <tr>
                 <td data-label="権限"><code>SYSTEM_ALERT_WINDOW</code>（<em>他のアプリの上に重ねて表示</em>）</td>
                 <td data-label="性質">主要機能に必須</td>
-                <td data-label="Blackout における目的">他のアプリの上に黒いレイヤー（<em>完全Blackout</em>）、<em>ブルーライト軽減</em>、および <em>フローティングクイックトリガー</em> を表示します。</td>
+                <td data-label="Blackout における目的">他のアプリの上に黒いレイヤー（<em>Blackout</em>）、<em>ブルーライトフィルター</em>、および <em>フローティングクイックトリガー</em> を表示します。</td>
               </tr>
               <tr>
                 <td data-label="権限"><code>FOREGROUND_SERVICE</code> および <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td>
@@ -267,12 +289,12 @@
               <tr>
                 <td data-label="権限"><code>INTERNET</code> および <code>ACCESS_NETWORK_STATE</code></td>
                 <td data-label="性質">オンライン機能に必須</td>
-                <td data-label="Blackout における目的">接続状況を確認し、Play Integrity および Supabase を通じて 7日間無料トライアルを検証するとともに、Google Play Billing と通信します。</td>
+                <td data-label="Blackout における目的">接続状況を確認し、Play Integrity、Supabase、Resend を通じて 7日間無料トライアルの検証および<em>お問い合わせ</em>フォームの任意送信を行うとともに、Google Play Billing と通信します。</td>
               </tr>
               <tr>
                 <td data-label="権限"><code>BIND_NOTIFICATION_LISTENER_SERVICE</code>（<em>通知へのアクセス</em>）</td>
                 <td data-label="性質"><strong>任意</strong></td>
-                <td data-label="Blackout における目的">画面上の事前説明後にユーザー自身の明示的な選択によってのみ有効化され、<em>メディア操作</em> を有効にした <em>完全Blackout</em> 中に再生中メディアセッションのタイトルをメモリ上で読み取るためだけに使用されます。</td>
+                <td data-label="Blackout における目的">画面上の事前説明後にユーザー自身の明示的な選択によってのみ有効化され、<em>メディア操作</em> を有効にした <em>Blackout</em> 中に再生中メディアセッションのタイトルをメモリ上で読み取るためだけに使用されます。</td>
               </tr>
             </tbody>
           </table>
@@ -284,7 +306,8 @@
         <p>第 4 条に記載された必要最小限の技術データは、無料トライアルおよびアプリ内課金の運用に不可欠なインフラ事業者によってのみ処理されます。</p>
         <ul>
           <li><strong>Google LLC</strong> — <strong>Google Play Billing</strong> による購入処理、<strong>Google Play Integrity API</strong> による整合性検証、およびユーザーが端末で有効にしている場合の Android 自動バックアップを処理します。Google プライバシーポリシー: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
-          <li><strong>Supabase, Inc.</strong> — 7日間無料トライアルの不正防止制御のみに使用されるサーバー関数（<code>pro-trial</code>）および PostgreSQL データベースをホストします。Supabase プライバシーポリシー: <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">https://supabase.com/privacy</a></li>
+          <li><strong>Supabase, Inc.</strong> — 7日間無料トライアルの不正防止制御、および<em>お問い合わせ</em>フォームのレート制限と安全な転送のみに使用されるサーバー関数（<code>pro-trial</code> および <code>send-feedback</code>）と PostgreSQL データベースをホストします。Supabase プライバシーポリシー: <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">https://supabase.com/privacy</a></li>
+          <li><strong>Resend (Plus Five Five, Inc.)</strong> — <em>お問い合わせ</em>フォームから任意に送信されたメッセージを <code>support.blackoutapp@gmail.com</code> へ転送するためのみに使用されるトランザクションメール配信事業者です。Resend プライバシーポリシー: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://resend.com/legal/privacy-policy</a></li>
         </ul>
         <p>これらの技術的用途を除き、法令上・規制上の義務または管轄当局による有効な裁判所命令がある場合を除いて、情報が開示されることはありません。</p>
       </section>
@@ -294,7 +317,7 @@
         <ul>
           <li><strong>契約の履行またはデータ主体の要請に基づく契約締結前の措置</strong>（LGPD 第7条 V号、GDPR 第6条第1項(b)）：アプリ機能の提供、7日間無料トライアルパスの有効化または復元、および Blackout Pro 購入の検証</li>
           <li><strong>正当な利益</strong>（LGPD 第7条 IX号、GDPR 第6条第1項(f)）：不正防止、セキュリティ確保および無料評価システムの技術的整合性の保護</li>
-          <li><strong>データ主体の同意</strong>（LGPD 第7条 I号、GDPR 第6条第1項(a)）：任意によるメディアタイトルへのアクセスやセンサーを用いたスマートトリガーなど、Android システムの特別権限の自発的有効化</li>
+          <li><strong>データ主体の同意</strong>（LGPD 第7条 I号、GDPR 第6条第1項(a)）：任意によるメディアタイトルへのアクセスやセンサーを用いたスマートトリガーなど Android システムの特別権限の自発的有効化、ならびに<em>お問い合わせ</em>フォームでのメッセージおよび任意メールアドレスの自発的送信</li>
           <li><strong>法的または規制上の義務の遵守</strong>（LGPD 第7条 II号、GDPR 第6条第1項(c)）：適用される法令、税法上の義務または管轄当局の命令への対応</li>
         </ul>
       </section>
@@ -304,8 +327,8 @@
         <ul>
           <li><strong>通信の暗号化:</strong> アプリ、Supabase、および Google サービス間のすべての通信は、専ら <strong>HTTPS/TLS</strong> 接続を使用します。</li>
           <li><strong>二層構造の仮名化:</strong> 端末識別子は端末内で不可逆の SHA-256 ハッシュに変換され、さらにサーバー側で安全なサーバー環境内にのみ保管された秘密鍵（<em>pepper</em>）を用いた <strong>HMAC-SHA256</strong> により再変換されます。</li>
-          <li><strong>データベースの分離とアクセス制御:</strong> 無料トライアル制御テーブルは <em>Row Level Security (RLS)</em> を有効にして運用されており、パブリックロールおよび匿名ロールからのアクセスを全面的に禁止し、認可されたサーバー関数のみにアクセスを許可します。</li>
-          <li><strong>暗号検証およびリプレイ攻撃（<em>replay</em>）対策:</strong> すべての無料トライアル要求には、発行から 5 分以内の有効な Google Play Integrity API トークンが必要であり、一意の <em>nonce</em> および公式パッケージ <code>com.omniq.blackout</code> に暗号学的に紐づけられています。</li>
+          <li><strong>データベースの分離とアクセス制御:</strong> 無料トライアル制御テーブルおよび<em>お問い合わせ</em>フォームのレート制限テーブルは <em>Row Level Security (RLS)</em> を有効にして運用されており、パブリックロールおよび匿名ロールからのアクセスを全面的に禁止し、認可されたサーバー関数のみにアクセスを許可します。</li>
+          <li><strong>暗号検証およびリプレイ攻撃（<em>replay</em>）対策:</strong> 無料トライアルおよび<em>お問い合わせ</em>フォームのすべての要求には、発行から 5 分以内の有効な Google Play Integrity API トークンが必要であり、一意の <em>nonce</em>、公式パッケージ <code>com.omniq.blackout</code>、さらに問い合わせ送信時には本文の SHA-256 ダイジェストに暗号学的に紐づけられます。メールはプレーンテキスト形式で厳格なヘッダー検証および端末単位のレート制限のもと送信されます。</li>
         </ul>
       </section>
       <section class="legal-section" id="sec-9" aria-labelledby="sec-9-title">
@@ -314,12 +337,13 @@
           <li><strong>ユーザーアカウントの不存在:</strong> Blackout には会員登録、ログイン、またはクラウド上のユーザープロフィールが存在しないため、アプリ内で維持または削除すべきユーザーアカウントはありません。</li>
           <li><strong>ローカルデータ:</strong> 端末に保存された設定は、ユーザーが Android の設定からアプリデータを消去するか、Blackout をアンインストールするまで、端末内のみにローカル保存されます。Android 自動バックアップを利用している場合は、Google アカウントのバックアップ設定から直接バックアップを管理または削除できます。</li>
           <li><strong>7日間無料トライアルの不正防止記録:</strong> 端末の HMAC ハッシュおよびトライアル有効期限メタデータは、無料トライアルの 1 回限り利用ルールを担保し再インストール時に残り時間を復元するために必要な期間のみデータベースに保持され、サービスが終了した場合または運用上の必要性がなくなった場合に削除されます。この記録は秘密鍵を用いた一方向暗号ハッシュ処理が施されており、氏名、メールアドレス、紐づけられたアカウントを一切含まないため、OmniQ はこの記録からユーザー個人を特定することはできません。詳細のご確認や適用法に基づく権利の行使をご希望の場合は、第 14 条に記載されたメールアドレスまでご連絡ください。</li>
+          <li><strong><em>お問い合わせ</em>フォームのメッセージ:</strong> メッセージおよび任意のメールアドレスは Supabase のアプリケーションテーブルには保存されず、サポート受信箱（<code>support.blackoutapp@gmail.com</code>）上でサポートおよび技術対応に必要な期間のみ保管し、第 14 条の窓口からの正当なご要請に応じて削除します。レート制限の技術記録（<code>feedback_rate_limits</code>）には HMAC ハッシュと時刻情報のみを保管します。</li>
           <li><strong>購入記録:</strong> 取引履歴および決済領収書は、Google に適用される保持方針および税務上の義務に従い Google Play によって保持・管理されます。</li>
         </ul>
       </section>
       <section class="legal-section" id="sec-10" aria-labelledby="sec-10-title">
         <h2 id="sec-10-title">10. データの越境移転</h2>
-        <p><strong>Supabase, Inc.</strong> のクラウドインフラおよび <strong>Google LLC</strong> のサービスを実現するため、厳格に限定された技術データ（無料トライアル制御用の暗号ハッシュ、整合性および課金トークンなど）は、米国や欧州連合を含め、ユーザーのお住まいの国またはブラジル国外に所在するサーバーで処理される場合があります。その場合、各事業者は <strong>LGPD（第33条）</strong>、<strong>GDPR</strong> および関連する個人情報保護法制の要件に適合した契約上、技術上およびセキュリティ上の保護措置を講じます。</p>
+        <p><strong>Supabase, Inc.</strong>、<strong>Resend (Plus Five Five, Inc.)</strong> および <strong>Google LLC</strong> のサービスを実現するため、厳格に限定された技術データ（不正対策用暗号ハッシュ、整合性および課金トークン、<em>お問い合わせ</em>フォームから任意で送信されたメッセージなど）は、米国や欧州連合を含め、ユーザーのお住まいの国またはブラジル国外に所在するサーバーで処理される場合があります。その場合、各事業者は <strong>LGPD（第33条）</strong>、<strong>GDPR</strong> および関連する個人情報保護法制の要件に適合した契約上、技術上およびセキュリティ上の保護措置を講じます。</p>
       </section>
       <section class="legal-section" id="sec-11" aria-labelledby="sec-11-title">
         <h2 id="sec-11-title">11. データ主体の権利</h2>
@@ -349,6 +373,7 @@
         <ul>
           <li><strong>開発者 / データ管理者:</strong> OmniQ</li>
           <li><strong>プライバシーおよびサポートに関するメール窓口:</strong> <a href="mailto:omniq.str@gmail.com">omniq.str@gmail.com</a></li>
+          <li><strong>アプリ内<em>お問い合わせ</em>フォーム送信先:</strong> <a href="mailto:support.blackoutapp@gmail.com">support.blackoutapp@gmail.com</a></li>
         </ul>
         <p>本アプリおよび Blackout Pro プランの一般的な利用条件については、<a class="doc-link" href="terms.html"><strong>利用規約</strong></a>もあわせてご確認ください。</p>
       </section>
